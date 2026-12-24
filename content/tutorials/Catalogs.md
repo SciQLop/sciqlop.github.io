@@ -16,11 +16,10 @@ The Catalogs tab has two parts. On the left, a tree of catalogs. On the right, t
 
 ![[catalog_view_with_data.png]]
 
-The tree groups catalogs by where they come from:
+The tree groups catalogs by where they come from. To work with colleagues, see [[#Sharing catalogs]].
 
 - **My Catalogs** is your own library, stored on your computer.
 - **Remote** mirrors read-only catalogs from AMDA and other services.
-- **Shared** holds catalogs you edit live with collaborators. See [[#Sharing catalogs]].
 
 > [!note] Coming in 0.15
 > The tree gets three sections: **My catalogues**, **Shared** and **Reference**. Shared projects get a
@@ -123,12 +122,19 @@ The full TSCat editor is one click away too: right-click **My Catalogs** and cho
 
 ## Sharing catalogs
 
-**Shared** catalogs are edited live by several people: everybody sees the changes as they happen. They live on a
-[CoCat](https://github.com/SciQLop/cocat) server, and need an account there. [[Contact|Ask us]] for one.
+To build a list of events with colleagues, use **cocat**, our catalogue server. Everybody sees the changes as they
+happen, and every change is kept in the history.
 
-1. Open **Settings › Plugins** and tick **Collaborative Catalogs**. It is off by default.
-2. In the same place, fill in your **username** and **password**.
-3. Open the Catalogs tab. Your rooms are listed under **Shared**. Right-click one to join it.
+1. Open [sciqlop.lpp.polytechnique.fr/cocat](https://sciqlop.lpp.polytechnique.fr/cocat/) and press **Create an account**.
+2. Create a project, and add catalogues and events to it in your browser.
+3. Press **Share** to invite people, by link or by email.
+
+The server also holds hundreds of public catalogues, such as CMEs, flares, shocks and magnetopause crossings. The
+[cocat documentation](https://cocat-rs.readthedocs.io) explains the rest, including how to use it from Python.
+
+> [!warning] Not from SciQLop 0.14
+> The **Collaborative Catalogs** plugin that ships with SciQLop 0.14 can't open these projects: it was written for the
+> previous server, which is retired. Use your browser or Python for now. SciQLop 0.15 brings them back in the Catalogs tab.
 
 # Catalog overlays: several catalogs on one panel
 

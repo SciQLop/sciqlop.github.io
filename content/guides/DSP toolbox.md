@@ -1,12 +1,21 @@
 ---
-title: DSP toolbox
+title: Signal processing (DSP toolbox)
+description: Filter, resample, compute spectrograms and remove backgrounds from Python, on data with gaps.
 aliases:
   - tutorials/DSP-toolbox
 ---
 >[!info] Info to beginners:
 >This guide builds on the [[virtual products]] tutorial. Read that one first if you have never written a virtual product.
 
-`SciQLop.user_api.dsp` is a small signal-processing layer that works directly on Speasy variables. Give it a `SpeasyVariable`, get a `SpeasyVariable` back, with the units and column names preserved. Every helper detects gaps and processes each continuous segment on its own, so a data hole never bleeds into the filtered signal. The gap-aware helpers mark each gap with one NaN row, so their output can be a few samples longer than the input.
+DSP stands for *digital signal processing*. The DSP toolbox is a set of Python functions that clean or transform a time
+series before you plot it. Use it to:
+
+- **filter**: keep only the slow variations of a magnetic field, or only the waves,
+- **resample**: put two instruments on the same time steps,
+- **make a spectrogram**: see which frequencies are present, and when,
+- **remove a background**: make a radio burst stand out from the receiver's own noise.
+
+In code, it is the module `SciQLop.user_api.dsp`, and it works directly on Speasy variables. Give it a `SpeasyVariable`, get a `SpeasyVariable` back, with the units and column names preserved. Every helper detects gaps and processes each continuous segment on its own, so a data hole never bleeds into the filtered signal. The gap-aware helpers mark each gap with one NaN row, so their output can be a few samples longer than the input.
 
 The main lesson of this page is a pattern: **put the DSP call inside a virtual product**. SciQLop then recomputes it for whatever time window you look at, next to the raw product.
 

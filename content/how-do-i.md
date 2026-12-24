@@ -41,13 +41,13 @@ Looking for one thing in particular? Find it here. Or press **Ctrl+K** on this s
 - **Go through my events one by one**: [[Catalogs#Reviewing events]]
 - **Colour events by their type**: [[Catalogs#Catalog overlays: several catalogs on one panel]]
 - **Build an event list from a threshold**: [[Catalogs#Building a catalog from data]]
-- **Edit a catalog with colleagues**: [[Catalogs#Sharing catalogs]]
+- **Edit a catalog with colleagues, or find published event lists**: [[Catalogs#Sharing catalogs]]
 
 ## Compute
 
 - **Plot a quantity I compute myself**: [[virtual products|Virtual products]]
 - **Change a parameter with a slider and see the result**: [[Virtual products and knobs#Knobs|Knobs]]
-- **Filter, resample or make a spectrogram**: [[guides/DSP toolbox|DSP toolbox]]
+- **Filter, resample or make a spectrogram**: [[guides/DSP toolbox|Signal processing]]
 - **Mark what my detector finds, as I move in time**: [[guides/Annotation layers|Annotation layers]]
 - **Add an arrow, a label or a shaded band**: [[guides/Graphic primitives|Graphic primitives]]
 - **Plot arrays I already have**: [[Plotting]]

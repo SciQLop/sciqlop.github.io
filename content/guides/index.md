@@ -21,6 +21,6 @@ These assume you know the [[virtual products]] tutorial.
 <div class="card-grid">
   <a class="card" data-no-popover="true" href="/guides/Graphic-primitives"><strong>Graphic primitives</strong><span>Lines, text, arrows, bands and images on top of the data.</span></a>
   <a class="card" data-no-popover="true" href="/guides/Annotation-layers"><strong>Annotation layers</strong><span>Marks computed from the data, updated as you pan and zoom.</span></a>
-  <a class="card" data-no-popover="true" href="/guides/DSP-toolbox"><strong>DSP toolbox</strong><span>Filters, resampling, spectrograms, background removal.</span></a>
+  <a class="card" data-no-popover="true" href="/guides/DSP-toolbox"><strong>Signal processing (DSP)</strong><span>Filter noise, resample, compute spectrograms, remove a background.</span></a>
   <a class="card" data-no-popover="true" href="/guides/2D-histograms"><strong>2D histograms</strong><span>Density maps of one quantity against another.</span></a>
 </div>

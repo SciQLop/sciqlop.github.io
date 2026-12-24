@@ -59,8 +59,7 @@ You can also [browse the store on the web](https://sciqlop.github.io/sciqlop-app
 | **Tohban** | BepiColombo/Mio observation plans as timelines. |
 | **Claude, GitHub Copilot, opencode, Kimi, Albert** | An [[AI assistant]] in SciQLop. |
 
-To turn a plugin on or off, open **Settings › Plugins**. **Collaborative Catalogs** is there too: it ships with SciQLop
-but is off by default. See [[Catalogs#Sharing catalogs]].
+To turn a plugin on or off, open **Settings › Plugins**.
 
 ## Publish your own plugin
 

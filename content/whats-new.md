@@ -49,7 +49,7 @@ any numpy date, and several crashes are gone, two of them on macOS.
 Not released yet. This is what is being prepared:
 
 - **A new look**, and a **File** menu.
-- **New catalogs**: three sections (My catalogues, Shared, Reference), and a dialog to invite people to a shared project.
+- **New catalogs**: three sections (My catalogues, Shared, Reference), and shared projects on our [catalogue server](https://sciqlop.lpp.polytechnique.fr/cocat/).
 - **Right-click an event** on a plot to delete it, zoom to it or copy its times.
 - **Animated guides** inside SciQLop: short loops that show one gesture each. The tutorials on this site already use them.
 - **Batch mode**: make plots from a script, without a window. See [[Batch quick-looks]].

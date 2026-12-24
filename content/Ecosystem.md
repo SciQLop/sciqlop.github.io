@@ -53,8 +53,8 @@ forces one.
 ## Catalogs & collaboration
 
 - [tscat](https://github.com/SciQLop/tscat) — time-series catalog storage and API.
-- [cocat](https://github.com/SciQLop/cocat) — real-time collaborative catalog editing (CRDT over WebSocket),
-  powering SciQLop's shared catalogs.
+- [cocat](https://cocat-rs.readthedocs.io) — a server to build event catalogues together, live, from a browser, Python or
+  SciQLop (from 0.15). Ours is open to everyone: [create an account](https://sciqlop.lpp.polytechnique.fr/cocat/).
 
 ## Shared infrastructure
 
