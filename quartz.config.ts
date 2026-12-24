@@ -1,40 +1,6 @@
 import {QuartzConfig} from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
-import { QuartzPluginData } from "./quartz/plugins/vfile"
-
-// Same order as the Explorer sortFn in quartz.layout.ts, which can't import it (it runs in the browser).
-const readingOrder = [
-  "tutorials",
-  "guides",
-  "reference",
-  "Basic-Plotting-Workflow",
-  "Catalogs",
-  "plot-templates",
-  "virtual-products",
-  "Batch-quick-looks",
-  "Graphic-primitives",
-  "Annotation-layers",
-  "DSP-toolbox",
-  "2D-histograms",
-  "Python-API",
-  "Panels",
-  "Plotting",
-  "Plots-and-graphs",
-  "Virtual-products-and-knobs",
-  "Analysis-tools",
-  "Magics-and-tracing",
-  "Threading-and-common-errors",
-  "Next-release-API-changes",
-  "Template-format",
-]
-
-const rank = (f: QuartzPluginData) => {
-  const i = readingOrder.indexOf(f.slug?.split("/").pop() ?? "")
-  return i < 0 ? readingOrder.length : i
-}
-
-const byReadingOrder = (a: QuartzPluginData, b: QuartzPluginData) =>
-  rank(a) - rank(b) || (a.frontmatter?.title ?? "").localeCompare(b.frontmatter?.title ?? "")
+import { byReadingOrder } from "./navigation"
 
 /**
  * Quartz 4 Configuration

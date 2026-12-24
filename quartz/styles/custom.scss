@@ -173,3 +173,97 @@ body[data-slug="Gallery"] article {
   --d-violet: #a78bfa;
   --d-violet-soft: #2e2457;
 }
+
+// Cards that lead to other pages: landing page and section pages
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0 1.5rem;
+
+  a.card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--lightgray);
+    border-radius: 8px;
+    background-color: transparent;
+    line-height: 1.4;
+    transition: border-color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--secondary);
+    }
+
+    strong {
+      color: var(--secondary);
+    }
+
+    span {
+      color: var(--darkgray);
+      font-size: 0.92rem;
+      font-weight: normal;
+    }
+  }
+}
+
+// These index pages present their pages themselves: no second, automatic list below
+.section-page + .page-listing {
+  display: none;
+}
+
+.hero {
+  margin: 1rem 0 1.5rem;
+
+  h1 {
+    margin: 0 0 0.6rem;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    line-height: 1.15;
+  }
+
+  p {
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.1rem;
+  }
+
+  a.button {
+    padding: 0.5rem 1.1rem;
+    border: 1px solid var(--secondary);
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--secondary);
+    font-size: 1rem;
+
+    &.primary {
+      background-color: var(--secondary);
+      color: var(--light);
+    }
+
+    &:hover {
+      border-color: var(--tertiary);
+      box-shadow: 0 0 0 2px var(--highlight);
+    }
+  }
+}
+
+// The invisible "link to this section" icon pushed the system names off-centre
+.os-card h3 a[role="anchor"] {
+  display: none;
+}
+
+footer ul {
+  flex-wrap: wrap;
+
+  a {
+    white-space: nowrap;
+  }
+}

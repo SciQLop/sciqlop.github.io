@@ -1,11 +1,13 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
+import { QuartzComponent } from "./quartz/components/types"
+import { explorerSort } from "./navigation"
 
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
-  afterBody: [],
+  afterBody: [Component.PrevNext()],
   footer: Component.Footer({
     links: {
       GitHub: "https://github.com/SciQLop/SciQLop",
@@ -16,56 +18,17 @@ export const sharedPageComponents: SharedLayout = {
   }),
 }
 
-// Self-contained: Explorer serialises sortFn with toString() and runs it in the browser.
-// Keep readingOrder in sync with quartz.config.ts.
-const explorer = () =>
-  Component.Explorer({
-    sortFn: (a, b) => {
-      const readingOrder = [
-        "tutorials",
-        "guides",
-        "reference",
-        "Basic-Plotting-Workflow",
-        "Catalogs",
-        "plot-templates",
-        "virtual-products",
-        "Batch-quick-looks",
-        "Graphic-primitives",
-        "Annotation-layers",
-        "DSP-toolbox",
-        "2D-histograms",
-        "Python-API",
-        "Panels",
-        "Plotting",
-        "Plots-and-graphs",
-        "Virtual-products-and-knobs",
-        "Analysis-tools",
-        "Magics-and-tracing",
-        "Threading-and-common-errors",
-        "Next-release-API-changes",
-        "Template-format",
-      ]
-      if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1
-      // No inner helper function: the bundler would wrap it in __name(), undefined in the browser.
-      const last = readingOrder.length
-      const ra = readingOrder.indexOf(a.slugSegment)
-      const rb = readingOrder.indexOf(b.slugSegment)
-      return (
-        (ra < 0 ? last : ra) - (rb < 0 ? last : rb) ||
-        a.displayName.localeCompare(b.displayName, undefined, { numeric: true, sensitivity: "base" })
-      )
-    },
-  })
+const explorer = () => Component.Explorer({ title: "Contents", sortFn: explorerSort })
+
+const exceptLanding = (component: QuartzComponent) =>
+  Component.ConditionalRender({ component, condition: (page) => page.fileData.slug !== "index" })
 
 // components for pages that display a single page (e.g. a single note)
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
-    Component.ConditionalRender({
-      component: Component.Breadcrumbs(),
-      condition: (page) => page.fileData.slug !== "index",
-    }),
-    Component.ArticleTitle(),
-    Component.ContentMeta(),
+    exceptLanding(Component.Breadcrumbs()),
+    exceptLanding(Component.ArticleTitle()),
+    exceptLanding(Component.ContentMeta()),
     Component.TagList(),
   ],
   left: [
@@ -83,9 +46,7 @@ export const defaultContentPageLayout: PageLayout = {
     }),
     explorer(),
   ],
-  right: [
-    Component.DesktopOnly(Component.TableOfContents()),
-  ],
+  right: [Component.DesktopOnly(Component.TableOfContents())],
 }
 
 // components for pages that display lists of pages  (e.g. tags or folders)
