@@ -14,6 +14,7 @@ export const readingOrder = [
   "guides/Keyboard-and-mouse",
   "guides/Workspaces-and-plugins",
   "guides/AI-assistant",
+  "guides/Planetary-scenes",
   "guides/Graphic-primitives",
   "guides/Annotation-layers",
   "guides/DSP-toolbox",

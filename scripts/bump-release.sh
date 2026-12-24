@@ -11,4 +11,4 @@ echo "index.md: $old -> $new"
 grep -o "https://github.com/SciQLop/SciQLop/releases/download/[^\"]*" content/index.md | while read -r url; do
   printf '%s %s\n' "$(curl -sIL -o /dev/null -w '%{http_code}' "$url")" "${url##*/}"
 done
-echo "Now add a section to content/whats-new.md and move any 'coming in' items into it."
+echo "Now date the release in content/whats-new.md, and drop its 'Out in the next few days' box if there is one."

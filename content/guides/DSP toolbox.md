@@ -61,10 +61,12 @@ Now plot the raw product and the filtered one in the same panel, on a burst inte
 
 ```python
 p = create_plot_panel()
-p.time_range = TimeRange(datetime(2015, 10, 16, 13, 5, 25), datetime(2015, 10, 16, 13, 7, 35))
+p.time_range = TimeRange(datetime(2015, 10, 16, 13, 5, 25), datetime(2015, 10, 16, 13, 7, 30))
 p.plot("speasy//cda//MMS//MMS1//FGM//MMS1_FGM_BRST_L2//mms1_fgm_b_gsm_brst_l2")
 p.plot(b_gsm_lowpass_vp)
 ```
+
+![[dsp_lowpass.png|The raw magnetic field on top, the low-passed one below: the slow variations stay, the waves are gone]]
 
 Pan or zoom the panel: the filter is recomputed on the new window. SciQLop product paths use `//` as separator, because a product name can itself contain a `/`. `time_range` takes a `TimeRange` or a `(start, stop)` pair.
 
@@ -107,6 +109,8 @@ bx_spectrogram_vp = create_virtual_product("dsp_examples/mms1_bx_spectrogram", b
                                            VirtualProductType.Spectrogram)
 p.plot(bx_spectrogram_vp)
 ```
+
+![[dsp_spectrogram.png|The same panel with the spectrogram of Bx added below]]
 
 If you already hold plain numpy arrays, `dsp.arrays` exposes the same functions with `(t, y, ...)` arguments. Most return `(t_out, y_out)` tuples; `interpolate_nan` keeps the time axis and returns only `y`.
 

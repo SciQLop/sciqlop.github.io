@@ -6,6 +6,8 @@
 #
 # Each shot runs in its own fresh SciQLop profile (config + data), so no personal
 # catalogs, settings or tours leak into the pictures. The Speasy cache is shared.
+# The CoCat sign-in lives in the system keyring, outside the profile: a null keyring keeps shots
+# signed out, so they can neither show nor change your real catalogues.
 # Window shots need QRhi, which the offscreen platform lacks: shots run under Xvfb.
 set -uo pipefail
 
@@ -36,6 +38,7 @@ run_shot() {
   grep -q '^# needs: webengine' "$HERE/$shot.py" && webengine=(--webengine)
   ( cd "$OUT" && \
     XDG_CONFIG_HOME="$profile/config" XDG_DATA_HOME="$profile/data" \
+    PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring \
     QT_QPA_PLATFORM=xcb QT_SCALE_FACTOR=2 SHOTS_OUT="$OUT" \
     timeout 900 xvfb-run -a -s "-screen 0 3200x2000x24" \
       uv run --project "$SCIQLOP" sciqlop -w website-shots "${webengine[@]}" --batch "$HERE/$shot.py" \

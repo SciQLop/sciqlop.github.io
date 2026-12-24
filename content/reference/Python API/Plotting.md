@@ -45,6 +45,25 @@ not supported. `labels=` raises `TypeError`.
 An unknown path raises `ValueError: cannot plot product '...': not found in the products tree, or its provider is
 unavailable`.
 
+`time_offset=seconds` draws a product shifted in time (new in 0.15). To compare with the previous solar rotation, for
+example:
+
+```python
+p.plot_product(FGM, plot_index=0, time_offset=-27 * 86400)
+```
+
+The data is fetched `time_offset` later, here 27 days earlier, and drawn at the panel's time. The legend shows the shift.
+
+### Data with several axes
+
+> [!info] New in 0.15
+
+Some products have more than one axis besides time: a particle distribution has an energy and two angles. When you plot
+one, SciQLop opens a small editor over the plot, with one row per axis. For each axis, **Keep** it, pick **One value**, or
+**Sum**, **Average** or **Integrate** it. Keeping one axis draws a spectrogram; keeping none draws a line.
+
+Right-click the plot and choose **Reduce** to change your mind later. A saved template remembers the choice.
+
 ## Plotting arrays: `plot_data`
 
 ```python

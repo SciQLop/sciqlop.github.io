@@ -111,6 +111,8 @@ proj.set_y_range(-500, 500)
 A projection plot has no `overlay`, no axis labels and no `y2` axis. That is by design: it is a different widget
 from the other plots, a grid of 2-D projections, so those features don't exist there.
 
+To draw an orbit around a planet with its magnetopause and bow shock, see [[Planetary scenes]].
+
 ## Messages over a plot
 
 Every time-series and XY plot has an `overlay` for in-canvas messages.
@@ -165,6 +167,21 @@ for plots, panels and items.
 - Gradients are given by name: `hist.gradient = "viridis"`. Among them: `viridis`, `cividis`, `magma`, `inferno`,
   `plasma`, `turbo`, `coolwarm`, `jet`, `hot`, `cold`, `thermal` and `polar`. `SciQLopPlots.ColorGradient` values, like
   `ColorGradient.Hot`, work too.
+
+## Styling a single line
+
+> [!info] New in 0.15
+
+`graph.lines` gives one handle per line of the graph. Each has a `color`, a `line_width`, a `line_style`, a `marker`, a
+`marker_size` and a `marker_color`. The same names on the graph change all its lines at once.
+
+```python
+from SciQLop.user_api.plot import GraphLineStyle
+
+b_graph.line_width = 2                               # every line
+b_graph.lines[2].color = "#e74c3c"                   # Bz only
+b_graph.lines[2].line_style = GraphLineStyle.Dash
+```
 
 ## Steps and states
 

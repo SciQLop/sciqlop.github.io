@@ -78,13 +78,16 @@ def web_element_rect(dock: QWidget, selector: str) -> QRect:
     return QRect(origin.x() + int(x), origin.y() + int(y), int(w), int(h))
 
 
-def tutorial_code(page: str, replace: dict[str, str] | None = None) -> list[str]:
+def tutorial_code(page: str, replace: dict[str, str] | None = None, before: str = "") -> list[str]:
     """The ```python blocks of the page named <page>.md anywhere under content/, in order. Shots run these, so a
     screenshot always shows what the tutorial's own code does. `replace` swaps placeholders
-    (an image path, a file name) for values that exist on this machine."""
+    (an image path, a file name) for values that exist on this machine. `before` keeps only the blocks
+    above that picture, so [-1] is the example it illustrates."""
     import re
     [path] = CONTENT.rglob(f"{page}.md")
     text = path.read_text()
+    if before:
+        text = text[:text.index(f"![[{before}")]
     blocks = re.findall(r"^```python\n(.*?)^```", text, flags=re.S | re.M)
     for old, new in (replace or {}).items():
         blocks = [b.replace(old, new) for b in blocks]

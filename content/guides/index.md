@@ -9,6 +9,7 @@ One page per tool. Read the ones you need, in any order.
 ## Using SciQLop
 
 <div class="card-grid">
+  <a class="card" data-no-popover="true" href="/guides/Planetary-scenes"><strong>Planetary scenes</strong><span>An orbit around its planet, with the magnetopause and bow shock. New in 0.15.</span></a>
   <a class="card" data-no-popover="true" href="/guides/Keyboard-and-mouse"><strong>Keyboard and mouse</strong><span>Every shortcut and gesture on one page.</span></a>
   <a class="card" data-no-popover="true" href="/guides/Workspaces-and-plugins"><strong>Workspaces and plugins</strong><span>One folder per study, with its own packages. Add data sources and tools.</span></a>
   <a class="card" data-no-popover="true" href="/guides/AI-assistant"><strong>AI assistant</strong><span>Ask for a plot in plain words.</span></a>

@@ -1,6 +1,6 @@
 # Handover — sciqlop.github.io
 
-_Last updated 2026-12-25, after the review that brought the site to SciQLop v0.14.2._
+_Last updated 2026-12-25, after the review that brought the site to SciQLop 0.15._
 
 ## What this repo is
 
@@ -18,7 +18,7 @@ content/
   guides/           one page per tool: keyboard, workspaces and plugins, AI assistant, analysis tools
   reference/        Python API by topic, template format
   Gallery.md        captions from gallery/SOURCES.md
-  whats-new.md      release highlights, and "Coming in 0.15"
+  whats-new.md      release highlights
   under-the-hood.md  Ecosystem.md  Teaching.md  Contact.md  workshlops/
 scripts/
   check-links.py    after a build: every internal link, section, picture
@@ -39,8 +39,12 @@ in the toolbox and vanishes on container recreation), then `npx quartz build --s
 
 ## State of play
 
-The site describes **SciQLop v0.14.2** (2026-12-22). What only exists on SciQLop `main` is marked
-"Coming in 0.15".
+The site describes **SciQLop 0.15**, due days after 2026-12-25. What 0.14 lacks is marked "New in 0.15", which stays
+true after the release. The download links still point at v0.14.2.
+
+On the day 0.15 ships: run `scripts/bump-release.sh`, drop the "Out in the next few days" box in What's New, and retake
+`landing_welcome` and `tutorial_welcome` (their pictures show "0.15.0.dev0"). Retake `landing_appstore` once the store's
+plugins accept 0.15: on 2026-12-25 most were capped at `sciqlop <0.15`, so the site keeps the 0.14 picture.
 
 ## Recurring maintenance
 
@@ -52,9 +56,8 @@ The site describes **SciQLop v0.14.2** (2026-12-22). What only exists on SciQLop
   themselves. Still run `scripts/bump-release.sh vX.Y.Z` so the hardcoded fallback
   (used when the API is unreachable or rate-limited) stays current; it also checks
   every binary URL. If an installer is renamed, update its `data-asset` regex.
-- `grep -rn "0\.15" content`: drop the "Coming in 0.15" marks, and move that part of What's New into a release section.
-- **0.15 changes the look of the whole window and replaces the catalogs**: retake every window screenshot
-  (`scripts/shots/run.sh`), and rewrite the tree, saving and sharing parts of the Catalogs tutorial.
+- Add a section to What's New. Mark new features "New in X.Y" on their page.
+- If the window looks different, retake the window screenshots (`scripts/shots/run.sh`).
 - Check tutorials still match the released `user_api` (verify against the
   **tag**, not `main`: `git -C ../SciQLop show vX.Y.Z:SciQLop/user_api/...`).
 
@@ -64,8 +67,7 @@ The site describes **SciQLop v0.14.2** (2026-12-22). What only exists on SciQLop
 - Spelling is **SciQLop** everywhere (the old "SciQLOP" was normalised out).
 - `%%vp` / `%%layer` are safe: Obsidian `%%comments%%` are disabled in `quartz.config.ts` because
   they silently deleted the text between two cell magics (What's New lost ~20 lines).
-- The Python API pages were checked against the v0.14.2 tag on 2026-12-25 by reading the code. The examples added
-  that day were run on `main`; v0.14.2 has no batch mode to run them.
+- The Python API pages were checked on 2026-12-25 against the v0.14.2 tag and `main`, by reading the code.
 - `npx quartz build --serve` crashes when an editor saves through a temp file (ENOENT on
   `*.md.tmp.*`); restart it, or wrap it in a `while true` loop.
 - Don't add wikilinks to pages that don't exist; Quartz renders them as broken

@@ -8,8 +8,8 @@ aliases:
 from plugins, and what the in-app agents use too. With it you create plot panels, plot products, arrays or Python
 functions, define your own products, edit catalogs and annotate plots.
 
-These pages are both a guide and a reference. They document **SciQLop v0.14.2**, the latest release. The few
-features that are not released yet are marked "Coming in 0.15".
+These pages are both a guide and a reference. They document **SciQLop 0.15**. What doesn't exist in
+0.14 is marked "New in 0.15".
 
 This page covers the basics: where your code runs, the imports, product paths and time ranges. The rest is split
 by topic:

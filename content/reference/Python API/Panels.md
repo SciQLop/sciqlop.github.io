@@ -51,10 +51,14 @@ if p.wait_for_data(timeout=30):
 >     p.zoom_limit_seconds = span
 > ```
 
-> [!note] Coming in 0.15
-> `panel.settle(timeout=None)` waits until the panel shows its data: downloaded, drawn and rescaled. It raises
-> `TimeoutError` after `timeout` seconds. `wait_for_data` will wait for the same thing, so an export right after it
-> no longer shows the old axis range. To make images from a script with no window, see [[Batch quick-looks]].
+> [!info] New in 0.15
+> - `panel.settle(timeout=None)` waits until the panel shows its data: downloaded, drawn and rescaled. It raises
+>   `TimeoutError` after `timeout` seconds. `wait_for_data` now waits for the same thing, so an export right after it no
+>   longer shows the old axis range.
+> - `panel.save(path, width=1600, height=900)` picks the image size. Without a size, `panel.save(path, scale=2)` makes
+>   the image twice as large as the panel, for a sharper picture.
+>
+> To make images from a script with no window, see [[Batch quick-looks]].
 
 `save_template("my_layout")` writes `my_layout.json` in the templates folder. A name with a `/` is used as a
 file path instead.

@@ -9,19 +9,16 @@ from shotlib import main_window, pump, run_blocks, save_panel, settle, tutorial_
 from SciQLop.user_api import TimeRange  # noqa: E402
 from SciQLop.user_api.plot import create_plot_panel  # noqa: E402
 
-basics = tutorial_code("Python API")
-plotting = tutorial_code("Plotting")
-plots = tutorial_code("Plots and graphs", {"b_plot.overlay.clear()": ""})  # keep the message shown
-vps = tutorial_code("Virtual products and knobs")
 WINDOW = TimeRange("2015-10-16T10:00", "2015-10-16T16:00")
-EXAMPLES = [
-    ([plotting[3], plotting[4]], "api_plot_data"),
-    ([plotting[6]], "api_plot_function"),
-    ([plotting[7]], "api_waterfall"),
-    ([plots[0]], "api_right_axis"),
-    ([plots[4]], "api_overlay_message"),   # on the right-axis panel, see below
-    ([plots[3]], "api_projection"),
-    ([vps[1]], "api_virtual_product"),
+KEEP_MESSAGE = {"b_plot.overlay.clear()": ""}
+EXAMPLES = [  # (page, picture, how many of the blocks above it to run)
+    ("Plotting", "api_plot_data", 2),
+    ("Plotting", "api_plot_function", 1),
+    ("Plotting", "api_waterfall", 1),
+    ("Plots and graphs", "api_right_axis", 1),
+    ("Plots and graphs", "api_overlay_message", 1),   # on the right-axis panel, see below
+    ("Plots and graphs", "api_projection", 1),
+    ("Virtual products and knobs", "api_virtual_product", 1),
 ]
 
 
@@ -37,11 +34,15 @@ def shot(ns: dict, name: str, panel_key: str = "p") -> None:
     save_panel(ns[panel_key], f"Python API/screenshots/{name}.png")
 
 
+def example(page: str, picture: str, count: int = 1) -> list[str]:
+    return tutorial_code(page, KEEP_MESSAGE, before=picture)[-count:]
+
+
 main_window()
-ns = run_blocks([basics[0], basics[1]], {})            # imports cheat sheet, a first panel
+ns = run_blocks(example("Python API", "api_first_panel", 2), {})  # imports cheat sheet, a first panel
 shot(ns, "api_first_panel")
-for blocks, name in EXAMPLES:
-    run_blocks(blocks, ns if name == "api_overlay_message" else fresh_panel(ns))
+for page, name, count in EXAMPLES:
+    run_blocks(example(page, name, count), ns if name == "api_overlay_message" else fresh_panel(ns))
     shot(ns, name)
-run_blocks([plotting[9]], ns)                          # fluent builder
+run_blocks(example("Plotting", "api_fluent"), ns)
 shot(ns, "api_fluent", "panel")

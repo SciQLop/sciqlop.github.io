@@ -40,6 +40,9 @@ def density_vs_tperp(start, stop):
 
 
 p = create_plot_panel()
+p.zoom_limit_seconds = 3 * 86400  # a new panel shows one day at most
+p.time_range = TimeRange("2015-10-16T00:00:00", "2015-10-19T00:00:00")
+
 xy_plot, hist = p.histogram2d(density_vs_tperp, x_bins=100, y_bins=100,
                               z_log_scale=True, gradient=ColorGradient.Hot)
 xy_plot.set_axis_label("x", "log10 n", "cm^-3")
@@ -47,8 +50,9 @@ xy_plot.set_axis_label("y", "log10 T_perp", "eV")
 
 # the density time series underneath shows which crossings feed the histogram
 p.plot("speasy//cda//MMS//MMS1//DIS//MMS1_FPI_FAST_L2_DIS_MOMS//mms1_dis_numberdensity_fast")
-p.time_range = TimeRange("2015-10-16T00:00:00", "2015-10-19T00:00:00")
 ```
+
+![[hist2d_density_tperp.png]]
 
 Two clusters show up. Upper left is the magnetosphere: hot (keV) and tenuous (well under 1 cm⁻³). Lower right is the
 magnetosheath: cold (~100 eV) and dense (tens of cm⁻³). The thin track joining them is the boundary layer sampled
@@ -86,11 +90,12 @@ static_hist.set_data(x, y * 2)
   `y_scale_type` (`ScaleType.Linear` or `ScaleType.Logarithmic`). Keep the axes linear when the data is already
   `log10`-transformed.
 
-Pin the axes if the histogram jumps around while you pan:
+The axes fit the first data that arrives, then stay where they are. That is why the example sets the time range before it
+adds the histogram. To choose the axes yourself, set them once the histogram shows:
 
 ```python
-xy_plot.set_x_range(-2, 2)   # 0.01 to 100 cm^-3
-xy_plot.set_y_range(0, 4)    # 1 eV to 10 keV
+xy_plot.set_x_range(-2, 2.5)  # 0.01 to 300 cm^-3
+xy_plot.set_y_range(1.5, 4)   # 30 eV to 10 keV
 ```
 
 ## How the callback follows the time range

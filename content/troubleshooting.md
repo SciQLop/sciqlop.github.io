@@ -27,10 +27,15 @@ description: What to do when SciQLop does not start, shows no data, loses events
 
 ## My events disappeared
 
-Changes to a catalog are not saved by themselves. Click the save icon next to **My Catalogs**, or call
+If they are still in the Catalogs tab but not on the plot, the catalog is not shown on that panel: drag it there.
+
+**After updating to 0.15**, your catalogs move to **My catalogues**. If you are signed in to CoCat, they are in your
+account. To import them again, right-click **My catalogues** and choose **Import tscat catalogues**.
+
+**With 0.14**, changes are not saved by themselves. Click the save icon next to **My Catalogs**, or call
 `catalogs.persist(path)` from Python. SciQLop asks before closing with unsaved changes.
 
-If the events are still in the Catalogs tab but not on the plot, the catalog is not shown on that panel: drag it there.
+**Changed by a colleague, or by mistake?** Right-click the project, choose **History…** and restore an earlier version.
 
 ## My notebook can't find a package
 

@@ -43,9 +43,11 @@ changes your session, such as making a plot, running code or editing a notebook,
 
 | Setting | What happens |
 |---|---|
-| **No writes** | It can only look and answer. |
-| **Confirm writes** (default) | It asks you before each change. |
-| **Yolo (auto-approve)** | It goes ahead without asking. |
+| **Read-only** | It can only look and answer. |
+| **Ask before changes** (default) | It asks you before each change. |
+| **Auto-approve** | It goes ahead without asking. |
+
+In 0.14, they are called **No writes**, **Confirm writes** and **Yolo**.
 
 > [!warning] Check the science
 > An assistant can pick the wrong product, frame or unit, and sound sure of itself. Read the product names and the code

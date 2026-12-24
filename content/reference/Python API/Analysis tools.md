@@ -36,8 +36,13 @@ renderer = p.add_layer(dense, plot_index=1, scope="panel", threshold=8.0)
 
 `catalogs` creates, reads and edits event catalogs. [[Catalogs]] shows the GUI side and a full example.
 
-Catalog paths look like product paths: `"provider//sub//folder//name"`. The first segment is the provider.
-`"My Catalogs"` is the local store you see in the Catalogs tab.
+Catalog paths look like product paths: `"provider//project//folder//name"`. The provider of your own catalogs and of your
+shared projects is `"Catalogs (cocat-rs)"`. Without a project, a path means **My catalogues**. `catalogs.list()` prints the
+full paths.
+
+> [!info] With SciQLop 0.14
+> The provider is `"My Catalogs"`, and nothing is on disk until you call `catalogs.persist(path)`. In 0.15,
+> `"My Catalogs//name"` still finds a catalog imported from 0.14.
 
 | Call | What it does |
 |---|---|
@@ -48,7 +53,10 @@ Catalog paths look like product paths: `"provider//sub//folder//name"`. The firs
 | `catalogs.add_events(path, events)` | Appends events. |
 | `catalogs.remove_events(path, events)` | Removes events you got from `get()`, or UUID strings. |
 | `catalogs.remove(path)` | Deletes the catalog. |
-| `catalogs.persist(path)` | Writes the catalog to disk, like the save icon of the Catalogs tab. |
+| `catalogs.persist(path)` | Writes the catalog to disk, for a provider that doesn't save by itself. Does nothing for `"Catalogs (cocat-rs)"`. |
+| `catalogs.filter(path, text)` | New in 0.15. The events that the filter box of the Catalogs tab would keep. |
+| `catalogs.create_smart(path, search)` | New in 0.15. Creates a [[Catalogs#Letting a search fill the catalog\|smart catalogue]]. |
+| `catalogs.freeze(path, name)` | New in 0.15. Copies the events a smart catalogue holds now into a normal catalog. |
 
 `events` is a `speasy.Catalog`, or a list of `(start, stop)` or `(start, stop, {"meta": "data"})` tuples. Any
 datetime-like bound works.
@@ -56,21 +64,20 @@ datetime-like bound works.
 ```python
 from SciQLop.user_api.catalogs import catalogs
 
-catalogs.save("My Catalogs//crossings", [
+catalogs.save("Catalogs (cocat-rs)//crossings", [
     ("2015-10-16T13:05:40", "2015-10-16T13:06:00", {"label": "magnetopause"}),
     ("2015-10-16T13:07:00", "2015-10-16T13:07:05"),
 ])
-cat = catalogs.get("My Catalogs//crossings")
-catalogs.remove_events("My Catalogs//crossings", [cat[1]])
+cat = catalogs.get("Catalogs (cocat-rs)//crossings")
+catalogs.remove_events("Catalogs (cocat-rs)//crossings", [cat[1]])
 ```
 
-Changes show in SciQLop right away, but they are not on disk yet. Call `catalogs.persist(path)`, or click the save icon
-in the Catalogs tab.
+Changes show in SciQLop right away, and they are saved.
 
 Showing a catalog on a panel (experimental):
 
 ```python
-overlay = p.add_catalog_overlay("My Catalogs//crossings", override_color="#50FF8800")
+overlay = p.add_catalog_overlay("Catalogs (cocat-rs)//crossings", override_color="#50FF8800")
 overlay.remove()           # or p.remove_catalog_overlay(overlay)
 ```
 

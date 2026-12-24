@@ -27,8 +27,8 @@ t, inside = n.time, n.values[:, 0] > SHEATH_DENSITY
 sheath = [(t[a], t[b], {"region": "magnetosheath"}) for a, b in intervals(inside)]
 crossings = [(t[i] - CROSSING_HALF_WIDTH, t[i] + CROSSING_HALF_WIDTH, {"kind": "boundary"})
              for a, b in intervals(inside) for i in (a, b)]
-catalogs.save("My Catalogs//magnetosheath", sheath)
-catalogs.save("My Catalogs//boundary crossings", crossings)
+catalogs.save("Catalogs (cocat-rs)//magnetosheath", sheath)
+catalogs.save("Catalogs (cocat-rs)//boundary crossings", crossings)
 
 main_window()
 panel = create_plot_panel()
@@ -40,7 +40,7 @@ settle(panel)
 density.y_scale_type = ScaleType.Logarithmic
 density.set_y_range(0.2, 60)
 set_labels(panel, [("y2", "Ion energy [eV]"), ("y", "B GSM [nT]"), ("y", "Ni [cm⁻³]")])
-panel.add_catalog_overlay("My Catalogs//magnetosheath", override_color="#503498db")
-panel.add_catalog_overlay("My Catalogs//boundary crossings", override_color="#80e67e22")
+panel.add_catalog_overlay("Catalogs (cocat-rs)//magnetosheath", override_color="#503498db")
+panel.add_catalog_overlay("Catalogs (cocat-rs)//boundary crossings", override_color="#80e67e22")
 pump(3)
 save_panel(panel, "08-catalog-overlays-multi-plot.png")

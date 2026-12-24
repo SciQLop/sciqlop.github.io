@@ -95,7 +95,7 @@ plots:
 | `products` | list, required | What the plot shows. The first product creates the plot; the others are drawn on top of it. |
 | `y_axis` | `{log, range}` | `log`: true for a log scale. `range`: `[min, max]`; left out, the axis fits the data. |
 | `z_axis` | `{log, range}` | The same, for a spectrogram's colour scale. Ignored for line plots. |
-| `y2_axis` | `{log, range}` | Coming in 0.15: the right-hand axis, where a spectrogram draws its energies or frequencies. Older files without it still load. |
+| `y2_axis` | `{log, range}` | New in 0.15: the right-hand axis, where a spectrogram draws its energies or frequencies. Older files without it still load. |
 
 ## Product
 
@@ -107,9 +107,11 @@ plots:
 | `speasy_id` | text | The Speasy identifier, `provider/dataset/parameter`, for `kind: speasy`. |
 | `graph_type` | text | The kind of graph SciQLop drew. |
 | `knobs` | mapping | The product's adjustable inputs: virtual-product knobs, AMDA template arguments, or the `coordinate_system` of a trajectory. |
-| `y_axis` | `y` or `y2` | Coming in 0.15: the axis the product is drawn against. A spectrogram is always on `y2`; a line keeps the axis it was on. |
+| `y_axis` | `y` or `y2` | New in 0.15: the axis the product is drawn against. A spectrogram is always on `y2`; a line keeps the axis it was on. |
+| `time_offset` | number | New in 0.15: seconds. The data is fetched that much later and drawn at the panel's time. |
+| `reduce` | list | New in 0.15: how to bring data with several axes down to a line or a spectrogram, for example `[{op: mean, axis: phi}, {op: mean, axis: theta}]`. The operations are `isel`, `sel`, `sum`, `mean` and `integrate`. |
 
-Loading a template uses only `path`, `knobs` and, from 0.15, the product's `y_axis`; `label`, `kind`, `speasy_id` and `graph_type` record what
+Loading a template uses `path`, `knobs` and, from 0.15, `y_axis`, `time_offset` and `reduce`; `label`, `kind`, `speasy_id` and `graph_type` record what
 was saved. To get a product's path, drag it from the product tree into a notebook cell.
 
 # Speasy proxy links
@@ -180,13 +182,13 @@ Fields that exist on one side only are lost on the way across:
 
 # Known problems
 
-The first two are fixed in SciQLop 0.15, which is not released yet. The last one is in the Speasy proxy.
+Two of them only concern SciQLop 0.14 and older. The last one is in the Speasy proxy.
 
-- **A spectrogram's energy axis isn't saved.** SciQLop draws it on the right-hand axis, but the template
+- **Up to 0.14, a spectrogram's energy axis isn't saved.** SciQLop draws it on the right-hand axis, but the template
   stores the hidden left one (`"log": false, "range": [0.0, 5.0]` above). The energy axis comes back with
   its default scale, and a share link forces it to linear on the proxy. SciQLop 0.15 saves both axes:
   see `y2_axis` and the product's `y_axis` above.
-- **Coordinate frames don't cross.** SciQLop keeps a trajectory's frame among its knobs, so it travels as
+- **Up to 0.14, coordinate frames don't cross.** SciQLop sends a trajectory's frame as
   `product_inputs.coordinate_system`; the proxy reads a separate `coordinate_system` field.
 - **Labels must be plain ASCII in links.** The proxy decodes the config as Latin-1: it can't make a link
   when a label holds a character such as `⁻`, and it garbles UTF-8 labels from SciQLop (`cm⁻³` shows

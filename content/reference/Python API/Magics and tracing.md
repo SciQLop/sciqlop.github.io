@@ -9,7 +9,8 @@ title: Magics and tracing
 | `%%layer` | options `--path P`, `--scope` (`auto`, `panel` or `plot`) | Registers the cell's function as an annotation layer. |
 | `%plot` | `%plot <product> [panel]` | Plots a product, fuzzy-matched, in a new or named panel. |
 | `%timerange` | `%timerange` / `%timerange <panel>` / `%timerange <start> <stop> <panel>` | Prints or sets panel time ranges. |
-| `%install` | `%install astropy "scipy>=1.11"` | Installs packages in the workspace and records them. |
+| `%install` | `%install astropy "scipy>=1.11"` | Installs packages in the workspace and records them. From 0.15, `%install gh:owner/repo@tag` installs from GitHub. |
+| `%restart` | `%restart` | New in 0.15. Restarts SciQLop in the same workspace. |
 | `%workspace` | `%workspace status\|deps\|install\|plugins\|examples\|add-example\|help` | Inspects and manages the workspace. |
 | `%job` | `%job submit [--name N] <command>` / `status <id>` / `list` / `cancel <id>` | Runs shell commands as background jobs. |
 

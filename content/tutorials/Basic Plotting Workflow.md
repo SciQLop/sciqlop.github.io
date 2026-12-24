@@ -10,9 +10,10 @@ The easiest way to plot data with SciQLop is via the graphical interface. A more
 
 SciQLop opens on its welcome page. The box at the top filters everything on the page as you type. Below it:
 
-1. **JupyterLab** opens a notebook environment inside SciQLop. See [Opening JupyterLab](#opening-jupyterlab) below.
-2. **New plot panel** adds an empty plotting area, the starting point of this tutorial.
-3. **Take a tour** offers guided walkthroughs of SciQLop's features, right in the interface.
+1. **New plot panel** adds an empty plotting area, the starting point of this tutorial.
+2. **JupyterLab** opens a notebook environment inside SciQLop. See [Opening JupyterLab](#opening-jupyterlab) below.
+3. **Take a tour** offers guided walkthroughs of SciQLop's features, right in the interface. **Watch the guides**, new in
+   0.15, shows short animations of the main gestures.
 4. **Recent workspaces**: a workspace keeps your panels, notebooks and installed packages together. Click one
    to switch to it, or **New workspace** to start a fresh one. The **Resume** bar above reopens the last one.
 5. **Examples**: ready-made notebooks and virtual products. Click to expand, then add one to your workspace.
@@ -157,7 +158,7 @@ Press Ctrl+K (Cmd+K on macOS) to open the command palette. Type a few letters of
 
 Everything in this tutorial works without code. When you want to script SciQLop, open JupyterLab: click the
 **JupyterLab** card on the welcome page, or use **Tools › Open JupyterLab**. It opens in a new tab, on its
-launcher. Click **Python 3 (ipykernel)** under **Notebook** to start a notebook.
+launcher. Click **Python 3 (jupyqt)** under **Notebook** to start a notebook.
 
 ![[jupyterlab.png]]
 

@@ -1,5 +1,4 @@
-"""The catalog-tab screenshots of the Catalogs tutorial (content/tutorials/catalogs/).
-The two catalog_explorer*.png show a window SciQLop no longer has: the page keeps them as history."""
+"""The catalog-tab screenshots of the Catalogs tutorial (content/tutorials/catalogs/)."""
 import os
 import sys
 
@@ -14,7 +13,7 @@ from SciQLop.user_api import TimeRange  # noqa: E402
 from SciQLop.user_api.catalogs import catalogs  # noqa: E402
 from SciQLop.user_api.plot import create_plot_panel  # noqa: E402
 
-CATALOG = "My Catalogs//MP crossings"
+CATALOG = "Catalogs (cocat-rs)//MP crossings"
 VIEW = TimeRange("2015-10-16T12:50", "2015-10-16T13:15")
 ROUGH = ("2015-10-16T13:03:00", "2015-10-16T13:05:30")
 PRECISE = ("2015-10-16T13:04:05", "2015-10-16T13:04:55")
@@ -23,6 +22,7 @@ LABELS = [("y2", "Ion energy [eV]"), ("y", "B GSM [nT]"), ("y", "Ni [cm⁻³]"),
 SUB = "catalogs/"
 
 mw = main_window()
+mw.resize(1800, 1000)  # the pane and, in Edit mode, the time bar both need the width
 panel = create_plot_panel()
 panel.time_range = VIEW
 for product in ["mms1_dis_energyspectr_omni_fast", None, "mms1_dis_numberdensity_fast", "mms1_dis_bulkv_gse_fast"]:
@@ -40,16 +40,15 @@ def open_catalogs_dock():
     dock.raise_()
     pump(0.5)
     splitter = dock.dockAreaWidget().parentWidget()
-    splitter.setSizes([520, splitter.width() - 520])
+    splitter.setSizes([640, splitter.width() - 640])
     inner = browser.findChildren(QSplitter)[0]  # catalog tree | event table
-    inner.setSizes([190, 330])
+    inner.setSizes([240, 400])
     pump(1)
 
 
 def find_catalog(name: str):
-    """Rows read "name *" while unsaved, hence the prefix match."""
     model = tree.model()
-    mine = model.match(model.index(0, 0), Qt.DisplayRole, "My Catalogs", 1, Qt.MatchStartsWith)
+    mine = model.match(model.index(0, 0), Qt.DisplayRole, "My catalogues", 1, Qt.MatchStartsWith)
     if not mine:
         return []
     tree.expand(mine[0])
@@ -105,4 +104,3 @@ pump(1)
 settle(panel)
 print("jumped to", panel.time_range)
 shot("jump_one_event.png")
-catalogs.persist(CATALOG)

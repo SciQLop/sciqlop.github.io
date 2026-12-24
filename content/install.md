@@ -44,7 +44,8 @@ uvx sciqlop
 ## The first start
 
 The first start takes longer: SciQLop prepares the Python environment of your first **workspace**, and needs the
-network for that. A guided tour then walks you through your first plot. You can replay it with **Tools › Take a tour…**.
+network for that. SciQLop then offers a guided tour of your first plot, or a few short animated guides. Both stay in the
+**Help** menu.
 
 Next step: the [[Basic Plotting Workflow]] tutorial.
 
@@ -52,6 +53,10 @@ Next step: the [[Basic Plotting Workflow]] tutorial.
 
 SciQLop tells you on the welcome page when a new version is out. The new version is installed next to the one you are
 using, and the next start switches to it. A failed update changes nothing.
+
+From 0.15, most updates don't need a new installer: press **Update this workspace** on the welcome page, then restart.
+
+To try the next version early, set **Settings › Workspaces › SciQLop version** to *Latest release candidate* (new in 0.15).
 
 Each workspace keeps its own version. Its card on the welcome page shows it, in orange when it is outdated, and lets you
 pick another one. So a study you finished last year can stay on the version it was made with.

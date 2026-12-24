@@ -9,6 +9,8 @@ scripts/shots/run.sh gallery_01_hero ...   # some shots
 ```
 
 - SciQLop comes from the checkout next to this repo (`../SciQLop`, override with `SCIQLOP=`), run with `uv run`.
+- Shots run signed out of CoCat (null keyring), so they can't show or change your real catalogues.
+- Each shot takes 2 to 3 GB of memory. Run two at a time at most.
 - Each shot runs under Xvfb at scale 2 (2940×1846 window) with a fresh SciQLop profile in `.state/`:
   no personal catalogs, settings or tours leak in. The Speasy config and cache are shared.
 - Output lands in `out/` with a `.log` per shot. Look at every image before copying it into `content/`.

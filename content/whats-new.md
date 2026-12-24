@@ -6,9 +6,55 @@ Highlights of recent SciQLop releases. Full details in the
 [changelog](https://github.com/SciQLop/SciQLop/blob/main/CHANGELOG.md) and
 [GitHub releases](https://github.com/SciQLop/SciQLop/releases).
 
+## v0.15: the catalogs release
+
+> [!info] Out in the next few days
+> The latest version you can download is still **v0.14.2**. This site already describes 0.15: what only exists there is
+> marked "New in 0.15".
+
+**Events and catalogs**
+
+- **New catalogs**, saved as you work. Your existing ones are imported at the first start, and the old ones are left
+  untouched. See [[Catalogs]].
+- **Work together.** Share a project with colleagues, edit it live, discuss an event, go back in time.
+  See [[Catalogs#Sharing catalogs]].
+- **Hundreds of published event lists**, one click away. SciQLop can list those with events in the interval you are
+  looking at. See [[Catalogs#Using published event lists]].
+- **Smart catalogues** fill themselves from a search. See [[Catalogs#Letting a search fill the catalog]].
+- **Right-click an event** on a plot to edit, copy, delete or zoom to it.
+- Catalogs of 100,000 events open at once.
+
+**Plots**
+
+- **Planetary scenes**: an orbit around Earth, Mars or Mercury, with the magnetopause and the bow shock.
+  See [[Planetary scenes]].
+- **Particle distributions** plot directly: choose which axes to keep, sum or average. See [[Plotting#Data with several axes]].
+- **Right-click a plot** to change its look, its axes or its inputs, without opening the Properties tab.
+- A plot with nothing to show says why, in plain words.
+
+**Everyday use**
+
+- **A new look**, a **File** menu, and **Ctrl+N** for a new panel.
+- **Animated guides** (Help › Guides): short loops that show one gesture each.
+- **Faster start**: the window no longer waits for the data servers.
+- **Update in place**: most updates no longer need a new installer. See [[install#Update SciQLop]].
+
+**For Python users**
+
+- **Batch mode**: make plots from a script, without a window. See [[Batch quick-looks]].
+- Everything the Properties tab edits can be set from Python. See [[Plots and graphs#Styling a single line]].
+- `panel.settle()` waits until a panel is ready to export, and `panel.save` takes a size. See [[Panels]].
+- `%restart`, and `%install gh:owner/repo` to install from GitHub. See [[Magics and tracing]].
+
+**If you update from 0.14**
+
+- In your scripts, `"My Catalogs//name"` still finds an imported catalog. New ones live under
+  `"Catalogs (cocat-rs)//name"`.
+- An older SciQLop still finds your catalogs as they were on the day you updated, but not what you changed since.
+
 ## v0.14 — October 2026: the dependable release
 
-The latest version is **v0.14.2**, released on 2026-12-22. Get it from the [download cards](/#download-sciqlop).
+The latest fix release is **v0.14.2**, from 2026-12-22.
 
 **Starting and updating**
 
@@ -43,16 +89,6 @@ The latest version is **v0.14.2**, released on 2026-12-22. Get it from the [down
 
 **v0.14.2** contains fixes only. YAML templates open again, projection plots work with every product, `TimeRange` takes
 any numpy date, and several crashes are gone, two of them on macOS.
-
-## Coming in 0.15
-
-Not released yet. This is what is being prepared:
-
-- **A new look**, and a **File** menu.
-- **New catalogs**: three sections (My catalogues, Shared, Reference), and shared projects on our [catalogue server](https://sciqlop.lpp.polytechnique.fr/cocat/).
-- **Right-click an event** on a plot to delete it, zoom to it or copy its times.
-- **Animated guides** inside SciQLop: short loops that show one gesture each. The tutorials on this site already use them.
-- **Batch mode**: make plots from a script, without a window. See [[Batch quick-looks]].
 
 ## v0.13 — September 2026: the assistant release
 

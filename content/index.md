@@ -52,7 +52,7 @@ First time? See [[install|Install and update]].
 
 <div class="card-grid">
   <a class="card" data-no-popover="true" href="/tutorials/Basic-Plotting-Workflow"><strong>Plot data from the main archives</strong><span>Tens of thousands of products from MMS, Cluster, THEMIS, Solar Orbiter, Parker Solar Probe, ACE, Wind and more, served by AMDA, CDAWeb, CSA and SSCWeb.</span></a>
-  <a class="card" data-no-popover="true" href="/tutorials/Catalogs"><strong>Label events</strong><span>Mark intervals on the plots, colour them, and jump from one to the next. Build lists with colleagues on our catalogue server.</span></a>
+  <a class="card" data-no-popover="true" href="/tutorials/Catalogs"><strong>Label events</strong><span>Mark intervals on the plots and jump from one to the next. Edit a list live with colleagues, or start from hundreds of published ones.</span></a>
   <a class="card" data-no-popover="true" href="/tutorials/virtual-products"><strong>Compute your own quantities</strong><span>Write a short Python function. SciQLop plots it like any other product, with sliders for its parameters.</span></a>
   <a class="card" data-no-popover="true" href="/reference/Python-API/Python-API"><strong>Work from notebooks</strong><span>JupyterLab is built in and drives the same window: what you plot from a cell appears next to it.</span></a>
   <a class="card" data-no-popover="true" href="/guides/"><strong>Analyse</strong><span>Filters, spectrograms, 2D histograms, automatic markers and drawings on top of the data.</span></a>

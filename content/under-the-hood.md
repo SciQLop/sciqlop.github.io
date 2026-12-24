@@ -692,7 +692,7 @@ and `sciqlop --reset-environment` does the same.
 
 ## Measuring it yourself
 
-SciQLop has a built-in profiler under **Tools › Profiling**. It records a trace you can open in
+SciQLop has a built-in profiler under **Help › Troubleshooting › Profiling** (**Tools › Profiling** in 0.14). It records a trace you can open in
 [Perfetto](https://ui.perfetto.dev/). The trace is served from your machine and never leaves it.
 
 The trace splits a data request into its layers: SciQLopPlots, the product's function, Speasy's cache, the proxy,
