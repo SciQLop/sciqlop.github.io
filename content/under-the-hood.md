@@ -598,9 +598,6 @@ everything at once. Results from an older request are dropped.
 
 ## Updating without breaking: A/B environments
 
-> [!note] Next release
-> This ships with the next SciQLop release, after v0.13.1.
-
 Each SciQLop workspace is a folder with its own Python environment. SciQLop, its plugins and your packages are
 installed there, with [uv](https://docs.astral.sh/uv/).
 

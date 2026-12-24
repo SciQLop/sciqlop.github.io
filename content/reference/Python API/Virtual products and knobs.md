@@ -13,7 +13,8 @@ example.
 vp = create_virtual_product(path, callback, product_type, labels=None,
                             debug=False, cachable=False,
                             knobs_model=None, knobs_kwarg_name="knobs",
-                            display_name=None)
+                            display_name=None,
+                            colored=False, color_label="", color_gradient="jet")
 ```
 
 | Parameter | Meaning |
@@ -23,9 +24,9 @@ vp = create_virtual_product(path, callback, product_type, labels=None,
 | `product_type` | A `VirtualProductType`. See the table below. |
 | `labels` | Component names. How many depends on the type. |
 | `debug` | `True` prints the callback's stack traces. Handy while writing it. |
-| `cachable` | `True` tells SciQLop the function always returns the same data for the same range, so results can be cached. |
+| `cachable` | `True` tells SciQLop the function always returns the same data for the same range, so results can be cached. SciQLop also fetches half a view more on each side, so small pans need no new call. |
 | `knobs_model` | A Pydantic model whose fields become knobs. The instance is passed as `knobs_kwarg_name`. |
-| `display_name` | Name shown in the tree and on the plot. Used by spectrograms only in v0.13.1; by every type in the next release. |
+| `display_name` | Name shown in the tree and on the plot. Without it, the last part of `path`. |
 
 | `VirtualProductType` | `labels` | Callback returns |
 |---|---|---|
@@ -34,10 +35,8 @@ vp = create_virtual_product(path, callback, product_type, labels=None,
 | `MultiComponent` | any number, at least 1 | `(t, y)` with `y` of shape `(N, n)`, or a `SpeasyVariable` |
 | `Spectrogram` | ignored | `(t, y, z)` or a 2-D `SpeasyVariable` |
 
-> [!note] Next release
-> `labels` can come from the callback's return annotation. With `def f(start, stop) -> Scalar["|B|^2"]`,
-> `create_virtual_product(path, f, VirtualProductType.Scalar)` needs no `labels=`. An explicit `labels=` still
-> wins.
+`labels` can also come from the callback's return annotation: with `def f(start, stop) -> Scalar["|B|^2"]`, you don't
+need `labels=`. An explicit `labels=` still wins.
 
 The result is a `VirtualProduct`. Pass it anywhere a product path is accepted: `p.plot(vp)`. Its `path` and
 `product_type` are readable. Registering the same path again replaces the old product.
@@ -148,17 +147,31 @@ def sine(start: float, stop: float, frequency: float = 0.01) -> Scalar["sin"]:
 
 | Name | What it does |
 |---|---|
+| `list_virtual_products()` | The `//` paths of every registered virtual product. |
 | `VirtualScalar`, `VirtualVector`, `VirtualMultiComponent`, `VirtualSpectrogram` | The classes behind `create_virtual_product`. Their constructors also take `out_of_process=True`. |
 | `SciQLop.user_api.virtual_products.fspeasy` | `get_data`, `lift`, `pipeline`: a `speasy.get_data` that returns `Something`/`Nothing` instead of `None`, for chained pipelines. |
 
-> [!note] Next release
-> - `list_virtual_products()` returns the `//` paths of every registered virtual product.
-> - A virtual product can colour its line by a scalar. Return `Colored(data, color=c)` with one value per
->   sample, and register with `create_virtual_product(..., colored=True, color_label="|B| (nT)",
->   color_gradient="thermal")`. In a `%%vp` cell, annotate `-> Colored[Vector["X", "Y", "Z"]]`. Not for
->   spectrograms.
-> - `cachable=True` products fetch half a view extra on each side, so small pans need no new fetch.
-> - `%%vp` understands return annotations written under `from __future__ import annotations`.
+## Colour a line by a value
+
+A virtual product can colour its line by a second quantity, one value per sample. Return `Colored(data, color=c)` and
+register it with `colored=True`:
+
+```python
+import numpy as np
+import speasy as spz
+from SciQLop.user_api.data_types import Colored
+from SciQLop.user_api.virtual_products import create_virtual_product, VirtualProductType
+
+def b_coloured(start, stop):
+    b = spz.get_data("amda/imf", start, stop)              # ACE magnetic field, 3 components
+    return Colored(b, color=np.linalg.norm(b.values, axis=1))
+
+create_virtual_product("my_products//b_coloured", b_coloured, VirtualProductType.Vector, labels=["X", "Y", "Z"],
+                       colored=True, color_label="|B| (nT)", color_gradient="viridis")
+```
+
+In a `%%vp` cell, the annotation is enough: `-> Colored[Vector["X", "Y", "Z"]]`. It works for every type but
+spectrograms.
 
 # Knobs
 
@@ -174,12 +187,13 @@ keyword arguments.
 | `name: str = "x"` | `StringKnob` | text field |
 | `w: SciQLopPlotRange = SciQLopPlotRange(0.3, 0.7)` | `TimeRangeKnob` | a draggable span on the plot |
 | `level: Annotated[float, Knob(widget="hline")] = 1.0` | `ThresholdKnob` | a draggable horizontal line |
+| `t0: Annotated[float, Knob(widget="vline")] = 0.5` | `CursorKnob` | a draggable vertical line: a time cursor |
 
 Wrap the type in `Annotated[..., Knob(...)]` to add details:
 
 ```python
 Knob(min=None, max=None, step=None, label="", unit="", description="",
-     apply="live", choices=None, pattern="", widget="", color="")
+     apply="live", choices=None, pattern="", widget="", color="", scope="panel")
 ```
 
 | Field | Meaning |
@@ -189,18 +203,13 @@ Knob(min=None, max=None, step=None, label="", unit="", description="",
 | `apply` | `"live"` recomputes on every change. `"manual"` waits for you to apply. |
 | `choices` | A list of values, or `(label, value)` pairs, for a drop-down. |
 | `pattern` | A regular expression a string knob must match. |
-| `widget` | `"vspan"` for a time span, `"hline"` for a horizontal line. |
+| `widget` | `"vspan"` for a time span, `"hline"` for a horizontal line, `"vline"` for a time cursor. |
 | `color` | Colour of the span or line on the plot. |
+| `scope` | `"panel"` draws a span or cursor on every plot of the panel, `"plot"` only on the product's own. |
 
 A time-span knob given a default between 0 and 1, like `SciQLopPlotRange(0.3, 0.7)`, starts as that fraction of
-the visible range. Import `SciQLopPlotRange` from `SciQLop.user_api.knobs`.
+the visible range. The same goes for a time cursor, whose callback gets a time in epoch seconds. Import
+`SciQLopPlotRange` from `SciQLop.user_api.knobs`.
 
 `DatetimeKnob` and `StringListKnob` are exported too, but only catalog attribute editing uses them. A callback's
 keyword arguments never produce them.
-
-> [!note] Next release
-> - `Annotated[float, Knob(widget="vline")] = 0.5` is a **time cursor**: a draggable vertical line. The callback
->   gets its time in epoch seconds. A default between 0 and 1 is a fraction of the visible range.
-> - `Knob(scope="plot")` keeps a span or cursor on the product's own plot. The default, `"panel"`, draws it on
->   every plot of the panel.
-

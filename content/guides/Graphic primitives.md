@@ -79,13 +79,9 @@ straight; move `start_direction` or `stop_direction` off that segment to bend it
 `LineTermination.NoneTermination`, `Arrow`, `LineArrow`, `SPikeArrow`, `Bar`, `HalfBar`, `SkewedBar`,
 `Circle`, `Diamond`, `Square`.
 
-Colours are hex strings, `#RRGGBB` or `#AARRGGBB`, or Qt colour names like `"red"`. CSS `rgba(...)` strings
-are not parsed and fail silently. Without a colour, `Text`, `CurvedLine`, `VerticalLine`, `StraightLine` and
-`Ellipse` take the plot's text colour, legible on both themes. `HorizontalLine` is black by default.
-
-> [!note] Next release
-> CSS `rgb(...)` and `rgba(...)` work on every primitive, and a colour string SciQLop can't read raises
-> `ValueError`. `HorizontalLine` takes the theme's text colour, like the others.
+Colours are a name like `"red"`, `#RRGGBB`, `#AARRGGBB` (transparency first), or CSS `rgb(...)` and `rgba(...)`. A
+colour SciQLop can't read raises `ValueError`. Without a colour, lines, text and ellipses take the plot's text colour,
+legible on light and dark themes.
 
 `StraightLine(plot, x1, y1, x2, y2)` draws an infinite line, but only a horizontal or a vertical one. Give it
 two points with the same `x` for a vertical line, or the same `y` for a horizontal one.
@@ -136,8 +132,8 @@ edr.fill_color = None     # back to transparent
 ```
 
 Removing is the flip side of the ownership rule: drop the last reference and the drawing goes away. Every
-primitive also has an explicit `remove()`. All but `HorizontalLine` have a `visible` property, to hide one
-without removing it. In the next release, `HorizontalLine` has both.
+primitive also has an explicit `remove()`. They also all have a `visible` property, to hide one without
+removing it.
 
 ```python
 del arrow

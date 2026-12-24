@@ -6,46 +6,57 @@ Highlights of recent SciQLop releases. Full details in the
 [changelog](https://github.com/SciQLop/SciQLop/blob/main/CHANGELOG.md) and
 [GitHub releases](https://github.com/SciQLop/SciQLop/releases).
 
-## Coming next (not released yet)
+## v0.14 — October 2026: the dependable release
 
-These changes are on `main`. They will ship in the next release.
+The latest version is **v0.14.2**, released on 2026-12-22. Get it from the [download cards](/#download-sciqlop).
 
-- **Batch mode** — `uvx sciqlop --batch script.py` runs a script with no window and exits. Handy for quick-look
-  plots: one run, one PNG per day. It needs no display, so it runs over SSH or from cron.
-  See [[Batch quick-looks]].
+**Starting and updating**
 
-- **Updates that can't break a workspace** — each workspace gets two environments. The new version installs
-  into the spare one while you keep working. The next start switches to it. A failed update changes nothing.
+- **Updates that can't break a workspace.** The new version installs next to the one you use, and the next start
+  switches to it. A failed update changes nothing.
   See [[under-the-hood#updating-without-breaking-ab-environments|Under the hood]].
-- **Reset environment** — when SciQLop fails to start, one button rebuilds the workspace's Python
-  environment. Notebooks and settings are kept.
-- **Stuck workspaces start again** — a workspace pinned to a version that no longer installs moves to the
-  release you are running.
-- **Faster** — Speasy fetches use less memory. Panels stay responsive while data loads. Panning and zooming
-  near the view no longer refetch.
-- **Linux AppImage without `libfuse2`** — it starts on systems that only ship fuse3, like recent Fedora.
-- **Keyboard shortcuts** — change any shortcut in Settings. Press **F1** to list them all.
-- **Plugin Store** — an **Update all** button, and the welcome page tells you when plugins have updates.
-- **Crash help** — every launch keeps its own log. After a crash, an agent can read it and draft the bug
-  report for you.
-- **Animated guides** — fourteen short looping animations that show one gesture each: add a panel, plot a
-  product, move and zoom a plot, the command palette, show a catalog, create, jump to, edit and colour
-  events, write and tune a virtual product. **Help › Guides** plays them, and the command palette has a
-  "Guide: …" entry for each. An empty panel offers **Show me how**, and a **?** next to the panel's
-  Catalog mode box shows the guide for the current mode. Plugins can add their own. The
-  [[Basic Plotting Workflow|Basic workflow]], [[Catalogs]] and [[virtual products]] tutorials already
-  use them.
-- **Catalogs pane in three sections** — **My catalogues**, **Shared** and **Reference**. Shared projects
-  get a **Sharing…** dialog to invite people by email.
-- **Right-click an event on a plot** — delete it, zoom to it, copy its start and stop, or show it in the
-  catalog browser.
-- **File menu** — **New plot panel** (Ctrl+N), **Switch workspace…** and **Quit**. **Take a tour…** moved
-  from Tools to Help, and the tour asks before it starts.
-- **Interval timelines** (experimental) — lanes of named intervals, like a logic analyzer's wave view.
+- **Reset environment.** When SciQLop fails to start, one button rebuilds its Python environment. Notebooks and
+  settings are kept.
+- **Notebooks remember what they need.** SciQLop offers to install the missing packages, or to make a matching
+  workspace. See [[Workspaces and plugins#Share a notebook]].
+- **Linux:** the AppImage starts without `libfuse2`.
+
+**Everyday use**
+
+- **Your own shortcuts.** Change any of them in Settings, and press **F1** to list them. See [[Keyboard and mouse]].
+- **Simpler settings.** Expert options are hidden until you tick **Show advanced settings**.
+- **No more puzzling empty plots.** Outside a product's time range, SciQLop says so and offers to go to its first or
+  last data.
+- **Smoother.** Panels stay responsive while data loads, and small pans no longer download anything.
+- **Plugin Store.** **Update all**, and a notice on the welcome page when plugins have updates.
+- **Help after a crash.** Each start keeps its own log, and an assistant can draft the bug report.
+
+**For Python users**
+
+- **Timelines**, step lines, text ticks and more colour maps. See [[Plots and graphs]].
+- **Lines coloured by a value** and **time cursors** in virtual products. See [[Virtual products and knobs]].
+- **`%%vp --debug`** reports what went in, what came out and which line failed.
+- **`catalogs.persist(path)`** saves a catalog from a script, and `panel.catalog_mode` changes the mode.
+  See [[Analysis tools#Catalogs]].
+- Name, list and reorder panels and plots. See [[Panels]].
+- With pip, SciQLop now needs Python 3.13 or 3.14. The installers bring their own.
+
+**v0.14.2** contains fixes only. YAML templates open again, projection plots work with every product, `TimeRange` takes
+any numpy date, and several crashes are gone, two of them on macOS.
+
+## Coming in 0.15
+
+Not released yet. This is what is being prepared:
+
+- **A new look**, and a **File** menu.
+- **New catalogs**: three sections (My catalogues, Shared, Reference), and a dialog to invite people to a shared project.
+- **Right-click an event** on a plot to delete it, zoom to it or copy its times.
+- **Animated guides** inside SciQLop: short loops that show one gesture each. The tutorials on this site already use them.
+- **Batch mode**: make plots from a script, without a window. See [[Batch quick-looks]].
 
 ## v0.13 — September 2026: the assistant release
 
-Released 2026-09-14. Binaries for each platform are on the [download cards](/#download-sciqlop).
+Released 2026-09-14.
 
 - **AI assistant** — an agent chat dock with pluggable backends (Claude Code, GitHub Copilot, OpenCode, Kimi, Albert)
   that can plot products, fetch and describe data, run notebook cells and inspect your workspace. The transcript
@@ -60,7 +71,7 @@ Released 2026-09-14. Binaries for each platform are on the [download cards](/#do
   catalog in the list. See [[Catalogs]].
 - **Graphic primitives** — `VerticalLine`, `StraightLine`, `HorizontalSpan`, `RectangularSpan`, `remove()` and
   `visible` on every item. See [[guides/Graphic primitives|Graphic primitives]].
-- **2D histograms** — `BinStrategy.Log` / `SymLog` bins. See [[guides/2D histograms|2D histograms]].
+- **2D histograms** — logarithmic bins with `BinStrategy.Log`. See [[guides/2D histograms|2D histograms]].
 - **Windows**: per-user install, no administrator rights needed. **HTTP proxy** support for every download
   path (uv, Speasy, Jupyter, Qt WebEngine), with a proxy page in the online installer.
 - **User API hardening** — a fuzzing campaign turned dozens of silent failures into clear `ValueError` /

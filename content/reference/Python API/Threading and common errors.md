@@ -14,7 +14,8 @@ So `user_api` calls are safe from cells, plugins and agents. A few rules keep it
 
 - **Go through `user_api`.** Don't import `SciQLopPlots` or Qt objects to change plots, and don't call methods on
   them in a loop.
-- **Never touch `_impl`.** It is the raw Qt object behind a wrapper. Calling it from a cell can crash SciQLop.
+- **Leave `_impl` alone.** It is the raw Qt object behind a wrapper. From a cell its calls are forwarded to the GUI
+  thread, so it won't crash, but it is internal and can change at any release.
 - **Data callbacks run on worker threads.** Virtual products, `plot_function` callbacks, histogram callbacks and
   layers compute data and return it. They should not drive the GUI.
 - **For your own Qt code**, use `SciQLop.user_api.threading`:
@@ -32,10 +33,6 @@ title = invoke_on_main_thread(lambda: get_main_window().windowTitle())
 
 `on_main_thread` is a decorator. It does nothing when you are already on the GUI thread. `invoke_on_main_thread`
 runs one call there and returns its result. The preloaded `app` and `main_window` are already wrapped this way.
-
-> [!note] Next release
-> Outside the GUI thread, a wrapper's `_impl` becomes a proxy that forwards each call to the GUI thread. Code that
-> reaches into `_impl` stops crashing. It is still internal API.
 
 # Common errors
 
@@ -62,7 +59,7 @@ Misuse raises a clear exception instead of failing silently. The messages you ar
 | `TypeError` | `panel name must be a str` | `plot_panel(0)`. |
 | `RuntimeError` | `this plot already contains a colormap-style plottable` | A second colormap, histogram or waterfall in one plot. |
 | `ValueError` | `histogram bins must be >= 1` / `exceeds the 25,000,000-cell sanity cap` | Bad bin counts. |
-| `ValueError` | `unknown gradient 'viridis'` | A gradient name that doesn't exist (or isn't readable by name in v0.13.1). |
+| `ValueError` | `unknown gradient '...'` | A gradient name that doesn't exist. |
 | `TypeError` | `line_style must be a GraphLineStyle` | A Qt pen style or string passed as `line_style`. |
 | `ValueError` | `Scalar virtual products need exactly one label` | `labels` doesn't fit the product type. |
 | `TypeError` | `product_type must be a VirtualProductType` | A string like `"scalar"` instead of the enum. |

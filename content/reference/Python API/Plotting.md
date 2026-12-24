@@ -145,12 +145,12 @@ If the function raises, the error shows as a red message over the plot. It goes 
 | `Scatter` | Markers only. |
 | `Waterfall` | Stacked lines, through `panel.plot(x, y, z, graph_type=GraphType.Waterfall)`. |
 
-On an `XY` or `Projection` plot, `plot_product`, `plot_data` and `plot_function` always draw a `Curve`. The
-`graph_type` you pass is replaced. For markers on an XY plot, use `plot.scatter(x, y)`.
+On an `XY` or `Projection` plot, the default is `Curve`. Ask for markers with `graph_type`, or use
+`plot.scatter(x, y)`:
 
-> [!note] Next release
-> The `graph_type` you pass is honoured: `p.plot_data(x, y, plot_type=PlotType.XY, graph_type=GraphType.Scatter)`
-> draws markers. Without `graph_type`, XY and projection plots still draw a curve.
+```python
+p.plot_data(x, y, plot_type=PlotType.XY, graph_type=GraphType.Scatter)
+```
 
 ## Display options
 
@@ -198,13 +198,11 @@ xy_plot, hist = p.histogram2d(x, y, name="histogram", x_bins=100, y_bins=100,
 Give it two arrays, or a function `f(start, stop) -> (x, y)` that follows the panel's time range. The full story is
 in [[guides/2D histograms|2D histograms]].
 
-- `x_bins` and `y_bins` must be integers. Explicit bin edges raise `NotImplementedError` in v0.13.1.
-- `BinStrategy.Log` works. `BinStrategy.SymLog` raises `NotImplementedError` in v0.13.1.
+- `x_bins` and `y_bins` must be integers. Explicit bin edges raise `NotImplementedError` for now.
+- `BinStrategy.Log` works. `BinStrategy.SymLog` raises `NotImplementedError` for now.
 - More than 25 million cells, or fewer than one bin, raises `ValueError`.
 
-> [!note] Next release
-> A histogram fed by a function loads as soon as it is created. In v0.13.1 it stays empty until the time range
-> changes. Set `p.time_range` after creating it.
+A histogram fed by a function loads as soon as it is created, then follows the panel's time range.
 
 # Fluent builder
 

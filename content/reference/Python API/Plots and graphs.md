@@ -136,10 +136,13 @@ The second value returned by `plot` calls is a graph handle. Its type depends on
 
 | Type | Members |
 |---|---|
-| `Graph` (lines, curves, scatter) | `data`, `set_data(x, y)`, `visible`, `y_axis` |
+| `Graph` (lines, curves, scatter) | `name`, `data`, `set_data(x, y)`, `visible`, `y_axis`, `line_shape`, `gap_threshold` |
 | `ColorMap` | `data`, `set_data(x, y, z)`, `visible` |
 | `Histogram2D` | `data`, `set_data(x, y)`, `visible`, `z_log_scale`, `gradient`, `x_bin_edges`, `y_bin_edges` |
 | `Waterfall` | `data`, `set_data(x, y, z)`, `visible`, `offsets`, `gain`, `normalize`, `colors`, `color`, `line_count` |
+
+`plot.graphs` lists a plot's graphs in draw order, and `plot.remove_graph(plot.graphs[0])` removes the first one.
+`plot.legend_visible = False` hides the legend.
 
 ```python
 graph.visible = False
@@ -155,41 +158,46 @@ for plots, panels and items.
 
 ## Colours and gradients
 
-- Colours of primitives, waterfalls and overlays are Qt colour strings: a name like `"red"`, `"#RRGGBB"`, or
-  `"#AARRGGBB"` for transparency. CSS `rgba(...)` is not understood.
-
-> [!note] Next release
-> Every plot item accepts CSS `rgb(...)` and `rgba(...)`: lines, spans, text, ellipses, curves, waterfall and
-> timeline colours. A colour string SciQLop can't read raises `ValueError` instead of silently drawing nothing.
-
+- Colours of primitives, waterfalls, timelines and overlays are strings: a name like `"red"`, `"#RRGGBB"`,
+  `"#AARRGGBB"` (transparency first), or CSS `"rgb(46, 204, 113)"` and `"rgba(46, 204, 113, 0.5)"`. A colour SciQLop
+  can't read raises `ValueError`.
 - `colors=` on plot calls takes one colour per component. `QColor` objects are the safe choice there.
-- Gradients are `SciQLopPlots.ColorGradient` values, like `ColorGradient.Jet` or `ColorGradient.Thermal`.
-  `hist.gradient = ColorGradient.Hot` sets one.
-- In v0.13.1, a gradient given *by name* (`"hot"`) only works for `Candy`, `Cold`, `Hot` and `Polar`. Other names
-  raise `ValueError`. Use the enum value.
+- Gradients are given by name: `hist.gradient = "viridis"`. Among them: `viridis`, `cividis`, `magma`, `inferno`,
+  `plasma`, `turbo`, `coolwarm`, `jet`, `hot`, `cold`, `thermal` and `polar`. `SciQLopPlots.ColorGradient` values, like
+  `ColorGradient.Hot`, work too.
 
-> [!note] Next release
-> Every gradient can be given by name: `hist.gradient = "thermal"`.
+## Steps and states
 
-## Next release: timelines, steps and text ticks
+Data that holds its value until the next sample reads better as steps:
 
-> [!note] Next release
-> These ship after v0.13.1.
->
-> - **Step lines.** `plot_data(...)` and `plot.plot(...)` take `line_shape=LineShape.StepLeft` (also
->   `StepRight`, `StepCenter`, `Line`). `gap_threshold=0` stops a line graph from breaking at long flat
->   stretches. Both are also `Graph` properties. `from SciQLop.user_api.plot import LineShape`.
-> - **Text ticks.** `plot.set_axis_tick_labels("y", {0: "MAG", -1: "SWA"})` shows names instead of numbers.
->   `None` restores the numbers.
-> - **Legend.** `plot.legend_visible = False` hides a plot's legend.
-> - **Listing graphs.** `plot.graphs` lists a plot's graphs in draw order. Every graph has a `name`.
->   `plot.remove_graph(plot.graphs[0])` removes the first one.
-> - **Interval timelines** (experimental). `plot, tl = panel.add_timeline()` adds a plot of named lanes, and
->   `ts_plot.add_timeline()` adds a strip to an existing plot. Fill it with
->   `tl.set_intervals(start, stop, lane=[...], category=[...], label=[...], ids=[...])`. Times can be epoch
->   seconds, `datetime64`, datetimes or date strings. `tl.on_edit`, `on_create`, `on_delete`, `on_hover` and
->   `on_selection` report user actions back with your ids. Edits are proposals: the timeline only changes when
->   you call `set_intervals` again.
-> - **Panel menus.** `register_panel_menu(title, entries)` adds a submenu to every panel's right-click menu.
->   `entries(panel)` returns `(label, callback)` pairs. `unregister_panel_menu(title)` removes it.
+```python
+from SciQLop.user_api.plot import LineShape
 
+plot, mode = p.plot_data(t, instrument_mode, line_shape=LineShape.StepLeft, gap_threshold=0)
+plot.set_axis_tick_labels("y", {0: "off", 1: "survey", 2: "burst"})
+```
+
+- `line_shape` is `Line`, `StepLeft`, `StepRight` or `StepCenter`.
+- `gap_threshold=0` stops the line from breaking at long flat stretches.
+- Both are also properties of the graph, so you can change them later.
+- `set_axis_tick_labels` shows names instead of numbers. `None` restores the numbers.
+
+## Interval timelines
+
+A timeline draws named intervals on lanes, like the modes of several instruments under your data (experimental).
+
+- `plot, tl = panel.add_timeline()` adds a plot made of lanes.
+- `ts_plot.add_timeline()` adds a strip of lanes to an existing plot.
+
+```python
+plot, tl = p.add_timeline()
+tl.set_intervals(start=["2015-10-16T10:00", "2015-10-16T12:00"],
+                 stop=["2015-10-16T12:00", "2015-10-16T14:30"],
+                 lane=["FGM", "FPI"], label=["survey", "burst"])
+```
+
+Times can be epoch seconds, `datetime64`, datetimes or date strings. `category=[...]` groups intervals by colour and
+`ids=[...]` gives each one your own identifier.
+
+`tl.on_edit`, `on_create`, `on_delete`, `on_hover` and `on_selection` report what the user does, with your ids. Edits
+are proposals: the timeline only changes when you call `set_intervals` again.

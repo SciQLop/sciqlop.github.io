@@ -1,5 +1,5 @@
 ---
-title: Using catalogs of events
+title: Catalogs of events
 ---
 In this tutorial we are going to use SciQLop to create a catalog of events and use it to browse data.
 # Creating a catalog of events
@@ -20,9 +20,9 @@ The tree groups catalogs by where they come from:
 
 - **My Catalogs** is your own library, stored on your computer.
 - **Remote** mirrors read-only catalogs from AMDA and other services.
-- **Shared** holds catalogs you edit live with collaborators.
+- **Shared** holds catalogs you edit live with collaborators. See [[#Sharing catalogs]].
 
-> [!note] Next release
+> [!note] Coming in 0.15
 > The tree gets three sections: **My catalogues**, **Shared** and **Reference**. Shared projects get a
 > **Sharing…** dialog to invite people.
 >
@@ -61,9 +61,6 @@ Set **Catalog mode** to `Edit` and check that **Add to** shows your new catalog.
 
 The event appears as a coloured zone spanning all plots of the panel, and as a new row in the event table.
 
->[!tip] Show the catalog first, then pick the mode
->In v0.13, on a panel with no catalog yet, the mode box changes but the panel keeps its old mode. Once a catalog is on the panel, the mode box works as expected.
-
 The **Add event** button above the event table is another way. It drops an event at the center of the panel you are working in, one tenth of the visible range wide.
 
 ![[one_event.png]]
@@ -74,8 +71,8 @@ You can also press the left mouse button in the colored zone representing the ev
 
 ![[edit-an-event.svg|In Edit mode, drag an edge of an event to resize it or its middle to move it. Right-click it and choose Delete to remove it from its catalog.]]
 
-> [!note] Next release
-> The animation ends with a right-click on the event. That menu ships in the next release: it deletes the
+> [!note] Coming in 0.15
+> The animation ends with a right-click on the event. That menu is not released yet: it deletes the
 > event, zooms to it, copies its start and stop, or shows it in the catalog browser. Until then, delete
 > events from the event table.
 
@@ -122,11 +119,16 @@ Let us now rename our catalog, and also set some metadata. Everything happens in
 - The filter boxes above the tree and the table search catalogs and events.
 - Drag events from the table onto another catalog to add them there too. Hold **Shift** to move them instead, or **Ctrl** to make independent copies.
 
-The screenshots below show the old catalog explorer window. It is gone: the Catalogs tab shows the same events and fields. The full TSCat editor is still one click away: right-click **My Catalogs** and choose **Open in TSCat editor…**.
+The full TSCat editor is one click away too: right-click **My Catalogs** and choose **Open in TSCat editor…**.
 
-![[catalog_explorer.png]]
+## Sharing catalogs
 
-![[catalog_explorer_event_selected.png]]
+**Shared** catalogs are edited live by several people: everybody sees the changes as they happen. They live on a
+[CoCat](https://github.com/SciQLop/cocat) server, and need an account there. [[Contact|Ask us]] for one.
+
+1. Open **Settings › Plugins** and tick **Collaborative Catalogs**. It is off by default.
+2. In the same place, fill in your **username** and **password**.
+3. Open the Catalogs tab. Your rooms are listed under **Shared**. Right-click one to join it.
 
 # Catalog overlays: several catalogs on one panel
 
@@ -169,7 +171,7 @@ print(catalogs.list("My Catalogs"))
 
 Catalog paths are `//`-separated like product paths, and the first segment is the provider: `My Catalogs` is the local one you have been using in the catalog tab. Each event is a `(start, stop)` or `(start, stop, metadata)` tuple, and any datetime-like value works for the bounds (here `numpy.datetime64` straight from speasy). `catalogs.save` creates the catalog if needed and replaces its events otherwise, so you can rerun the cell after tweaking the threshold; `catalogs.create` refuses to overwrite an existing catalog, `catalogs.add_events` appends to one, and `catalogs.get` returns it as a `speasy.Catalog`.
 
-The new catalog shows up in the catalog tab immediately: drag it onto the panel to see its zones. And as with events drawn by hand, click the save icon next to **My Catalogs** to write it to disk.
+The new catalog shows up in the catalog tab immediately: drag it onto the panel to see its zones. Like events drawn by hand, it is not on disk yet. Click the save icon next to **My Catalogs**, or call `catalogs.persist("My Catalogs//magnetosheath")`.
 
 The notebook can also attach the overlay itself, with `PlotPanel.add_catalog_overlay`:
 
@@ -178,9 +180,8 @@ overlay = panel.add_catalog_overlay("My Catalogs//magnetosheath", override_color
 overlay.remove()  # or panel.remove_catalog_overlay(overlay)
 ```
 
-`override_color` takes a Qt colour string. A colour name or `#RRGGBB` is opaque, and the zones hide the data underneath. So give it an alpha with Qt's `#AARRGGBB` form. `#50` (80/255) is the palette's default transparency.
+A colour name or `#RRGGBB` is opaque, and the zones then hide the data underneath. So give `override_color` some transparency: `#AARRGGBB`, with the transparency first, or `rgba(255, 136, 0, 0.3)`.
 
 ![[catalog_from_data.png]]
 
-> [!note] Next release
-> A catalog can stay attached to a panel without drawing its zones: untick **Show spans** in its entry of the panel's **Catalogs** menu, or pass `show_spans=False` to `add_catalog_overlay`. `Jump` mode still works with it. Handy for a catalog you only navigate with, like a list of flybys.
+A catalog can also stay attached to a panel without drawing its zones: untick **Show spans** in its entry of the panel's **Catalogs** menu, or pass `show_spans=False` to `add_catalog_overlay`. `Jump` mode still works with it. Handy for a catalog you only navigate with, like a list of flybys.

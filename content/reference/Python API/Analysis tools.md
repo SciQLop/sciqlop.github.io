@@ -48,6 +48,7 @@ Catalog paths look like product paths: `"provider//sub//folder//name"`. The firs
 | `catalogs.add_events(path, events)` | Appends events. |
 | `catalogs.remove_events(path, events)` | Removes events you got from `get()`, or UUID strings. |
 | `catalogs.remove(path)` | Deletes the catalog. |
+| `catalogs.persist(path)` | Writes the catalog to disk, like the save icon of the Catalogs tab. |
 
 `events` is a `speasy.Catalog`, or a list of `(start, stop)` or `(start, stop, {"meta": "data"})` tuples. Any
 datetime-like bound works.
@@ -63,7 +64,8 @@ cat = catalogs.get("My Catalogs//crossings")
 catalogs.remove_events("My Catalogs//crossings", [cat[1]])
 ```
 
-Changes show in SciQLop right away. Press **Save** in the Catalogs tab to write them to disk.
+Changes show in SciQLop right away, but they are not on disk yet. Call `catalogs.persist(path)`, or click the save icon
+in the Catalogs tab.
 
 Showing a catalog on a panel (experimental):
 
@@ -72,11 +74,10 @@ overlay = p.add_catalog_overlay("My Catalogs//crossings", override_color="#50FF8
 overlay.remove()           # or p.remove_catalog_overlay(overlay)
 ```
 
-`override_color` is a Qt colour string. Give it transparency (`#AARRGGBB`), or it hides the data underneath.
+Give `override_color` some transparency (`#AARRGGBB` or `rgba(...)`), or it hides the data underneath.
 
-> [!note] Next release
-> `add_catalog_overlay(..., show_spans=False)` attaches a catalog without drawing its events. Jump mode still
-> moves the panel to them. `overlay.show_spans` toggles it later.
+`add_catalog_overlay(..., show_spans=False)` attaches a catalog without drawing its events. Jump mode still moves the
+panel to them. `overlay.show_spans` toggles it later.
 
 # Graphic primitives
 
@@ -87,7 +88,7 @@ Static marks on one plot: text, arrows, lines, spans, ellipses, images. They fol
 |---|---|
 | `Text` | `Text(plot, text, x, y, *, color=None, font_size=None, font_family=None, coordinate_system=Data)` |
 | `CurvedLine` | `CurvedLine(plot, start=(x, y), stop=(x, y), *, color=None, line_width=None, line_style=None, start_termination=NoneTermination, stop_termination=Arrow, start_direction=None, stop_direction=None, coordinate_system=Data)` |
-| `HorizontalLine` | `HorizontalLine(plot, value, *, color=None, movable=False)`. Black by default; next release: the theme's text colour, plus `visible` and `remove()` |
+| `HorizontalLine` | `HorizontalLine(plot, value, *, color=None, movable=False)` |
 | `VerticalLine` | `VerticalLine(plot, value, *, color=None, line_width=None, line_style=None, coordinate_system=Data, movable=False)` |
 | `StraightLine` | `StraightLine(plot, x1, y1, x2, y2, *, color=None, line_width=None, line_style=None, coordinate_system=Data, movable=False)` |
 | `RectangularSpan` | `RectangularSpan(plot, x1, y1, x2, y2, *, color=None, borders_color=None, line_width=None, line_style=None, read_only=False, visible=True, tool_tip="")` |

@@ -26,7 +26,6 @@ A single, easy-to-use Python interface to **over 70 space missions and 65,000 pr
   access** to any local or remote data archive described by a simple YAML file.
 - Transparent multi-level caching, proxy support, and signal-processing helpers (resampling, filtering).
 - Runs everywhere Python runs — including **in the browser** (Pyodide/JupyterLite), Binder and Google Colab.
-- Current release: 1.9.0.
 - `pip install speasy` · [Documentation](https://speasy.readthedocs.io/en/latest/) ·
   Cite: [10.5281/zenodo.4118780](https://doi.org/10.5281/zenodo.4118780)
 - [Speasy.jl](https://github.com/SciQLop/Speasy.jl) brings the same interface to Julia.
@@ -35,19 +34,19 @@ A single, easy-to-use Python interface to **over 70 space missions and 65,000 pr
 
 The high-performance plotting library behind SciQLop (C++/Qt with Python bindings, `pip install SciQLopPlots`):
 GPU-accelerated rendering, millions of points with fluid pan/zoom, time series, spectrograms, 2D histograms,
-projection/trajectory plots and waterfalls. Current release: 0.47.
+projection/trajectory plots and waterfalls.
 [User guide](https://github.com/SciQLop/SciQLopPlots/blob/main/docs/user-guide.md).
 
 It is built on [NeoQCP](https://github.com/SciQLop/NeoQCP), our modernized fork of
 [QCustomPlot](https://www.qcustomplot.com/). NeoQCP is Qt6 only. It draws through QRhi, Qt's GPU layer, which
 uses Metal, Direct3D, Vulkan or OpenGL depending on the system. The `NEOQCP_RHI_BACKEND` environment variable
-forces one. Current release: 2.0.1.
+forces one.
 [Architecture notes](https://github.com/SciQLop/NeoQCP/tree/main/docs/architecture).
 
 ## File formats & metadata
 
 - [CDFpp / pycdfpp](https://github.com/SciQLop/CDFpp) — a fast modern C++ (and Python) library to read and write
-  NASA CDF files. Thread-safe, MIT-licensed, and it runs in the browser too. Current release: 0.17.0.
+  NASA CDF files. Thread-safe, MIT-licensed, and it runs in the browser too.
   `pip install pycdfpp` · [Documentation](https://pycdfpp.readthedocs.io/en/latest/)
 - [PyISTP](https://github.com/SciQLop/PyISTP) — ISTP-compliant abstraction on top of CDF files.
 
@@ -64,7 +63,7 @@ forces one. Current release: 2.0.1.
   [sciqlop.lpp.polytechnique.fr/cache](https://sciqlop.lpp.polytechnique.fr/cache/).
 - [SciQLop-cache](https://github.com/SciQLop/Sciqlop-cache) — the persistent cache behind Speasy. It is a
   key-value store with a C++20 core. Many threads and processes can use it at once, safely. Small values live in
-  SQLite; big arrays are memory-mapped files. Current release: 0.3.3.
+  SQLite; big arrays are memory-mapped files.
   `pip install pysciqlop-cache` · [Documentation](https://sciqlop-cache.readthedocs.io/en/latest/)
 
 ## Notebooks inside the app

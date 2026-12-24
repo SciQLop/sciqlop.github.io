@@ -2,13 +2,14 @@
 title: Python API
 aliases:
   - tutorials/Python-user-API
+  - reference/Python-API/Next-release-API-changes
 ---
 `SciQLop.user_api` is the public Python API of SciQLop. It is what you use from the embedded Jupyter notebooks,
 from plugins, and what the in-app agents use too. With it you create plot panels, plot products, arrays or Python
 functions, define your own products, edit catalogs and annotate plots.
 
-These pages are both a guide and a reference. They document **SciQLop v0.13.1**. Features that only exist on
-the development branch are marked with a "Next release" box.
+These pages are both a guide and a reference. They document **SciQLop v0.14.2**, the latest release. The few
+features that are not released yet are marked "Coming in 0.15".
 
 This page covers the basics: where your code runs, the imports, product paths and time ranges. The rest is split
 by topic:
@@ -20,7 +21,6 @@ by topic:
 - [[Analysis tools]]: annotation layers, catalogs, graphic primitives and DSP in short, each pointing to its user guide.
 - [[Magics and tracing]]: notebook magics, tracing and the other modules.
 - [[Threading and common errors]]: what runs where, and the errors you are likely to meet.
-- [[Next release API changes]]: what changes on the development branch.
 
 Some topics have a tutorial or a user guide, which these pages link to instead of repeating:
 [[Basic Plotting Workflow]], [[virtual products]], [[plot templates]], [[Catalogs]], [[guides/Annotation layers|Annotation layers]],
@@ -57,28 +57,23 @@ See [[Magics and tracing#Magics|Magics]].
 ```python
 from SciQLop.user_api import TimeRange                     # also: dsp, tracing, themes
 from SciQLop.user_api.plot import (
-    create_plot_panel, plot_panel, PlotPanel,              # panels
+    create_plot_panel, plot_panel, list_plot_panels, PlotPanel,   # panels
+    register_panel_menu,                                   # your own entries in the panel menu
     TimeSeriesPlot, XYPlot, ProjectionPlot,                # plots
-    PlotType, ScaleType, Histogram2D, Waterfall,           # types
+    PlotType, GraphType, ScaleType, AxisType,              # types
+    LineShape, GraphLineStyle, BinStrategy, Orientation, CoordinateSystem,
+    Histogram2D, Waterfall, Timeline,                      # what plot calls return
     Text, CurvedLine, Ellipse, Pixmap, HorizontalLine,     # graphic primitives
     VerticalLine, StraightLine, RectangularSpan, HorizontalSpan, LineTermination,
     OverlayLevel, OverlaySizeMode, OverlayPosition,        # in-plot messages
     fluent,                                                # chainable panel builder
 )
-from SciQLop.user_api.plot.enums import (GraphType, GraphLineStyle, BinStrategy,
-                                         AxisType, CoordinateSystem, Orientation)
 from SciQLop.user_api.virtual_products import create_virtual_product, VirtualProductType, Depends
 from SciQLop.user_api.knobs import Knob
 from SciQLop.user_api.layers import register_layer, Marker, Span, HLine
 from SciQLop.user_api.catalogs import catalogs
 from SciQLop.user_api import dsp
 ```
-
-> [!note] Where the enums live
-> `GraphType`, `GraphLineStyle`, `BinStrategy`, `AxisType`, `CoordinateSystem` and `Orientation` are not
-> re-exported by `SciQLop.user_api.plot`. Import them from `SciQLop.user_api.plot.enums`.
->
-> **Next release:** they can be imported from `SciQLop.user_api.plot` too.
 
 ## A first panel
 
@@ -125,6 +120,7 @@ The easy way to get a path: drag a product from the Products tree and drop it in
 |---|---|
 | `"2015-10-16T10:00"` | A date string, parsed as UTC. Garbage raises `ValueError`. |
 | `datetime(2015, 10, 16, 10)` | A datetime, taken as UTC. |
+| `np.datetime64("2015-10-16T10:00")` | A numpy date, of any unit: `n.time[0]` from a Speasy variable works as is. |
 | `1444989600.0` | Seconds since 1970-01-01 UTC. |
 
 ```python
@@ -138,9 +134,3 @@ p.time_range = ("2015-10-16T10:00", "2015-10-16T16:00")   # a (start, stop) pair
 ```
 
 A single string is not a range. `p.time_range = "2015-10-16"` raises `TypeError`.
-
-> [!warning] `numpy.datetime64` bounds
-> `TimeRange` converts strings and `datetime` objects itself. Other values go straight to the C++ range type.
-> Convert `numpy.datetime64` values to epoch seconds first:
-> `t.astype("datetime64[ns]").astype("int64") / 1e9`.
-

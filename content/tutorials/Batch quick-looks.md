@@ -13,8 +13,8 @@ uvx sciqlop --batch quicklook.py 2015-10-16
 SciQLop starts, runs the script, and exits. There is no display to open, so it also runs over SSH, in a
 container or from a cron job.
 
-> [!note] Next release
-> Batch mode ships with the next SciQLop release, after v0.14.1.
+> [!warning] Coming in 0.15
+> Batch mode is not released yet. It ships with SciQLop 0.15; the latest release is v0.14.2.
 
 The script uses the same [[Python API]] as the notebooks. If you can make the plot in a notebook, you can
 make it in batch.

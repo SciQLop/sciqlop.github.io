@@ -105,7 +105,7 @@ If you already hold plain numpy arrays, `dsp.arrays` exposes the same functions 
 
 Radio dynamic spectra are dominated by the receiver's frequency response: each channel has its own baseline, and a burst is a small excursion on top of it. Removing a per-channel background is what makes a type II burst pop out. A good example event is the e-CALLISTO type II burst of 2017-09-06, 11:58 to 12:16 UT, seen from the HUMAIN station. e-CALLISTO is not a built-in Speasy provider, so the snippets below take a generic spectrogram `SpeasyVariable` named `spec` (time x frequency), whatever its origin: a radio plugin, a file you loaded yourself, or the output of `dsp.spectrogram` above.
 
-`dsp.background_subtract` (new in v0.13) does it in one call:
+`dsp.background_subtract` does it in one call:
 
 ```python
 from datetime import timedelta

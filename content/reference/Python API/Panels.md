@@ -7,27 +7,20 @@ A panel is a tab holding a stack of plots that share one time axis.
 
 | Call | What it does |
 |---|---|
-| `create_plot_panel()` | Opens a new panel and returns its `PlotPanel`. |
+| `create_plot_panel(name=None)` | Opens a new panel and returns its `PlotPanel`. A name already taken is made unique. |
+| `list_plot_panels()` | The names of the open panels. |
 | `plot_panel(name)` | Returns the panel with that tab name, or `None`. A non-string name raises `TypeError`. |
 | `panel.name` | The panel's name, like `"Panel0"` (experimental). |
 | `panel.close()` | Closes the panel cleanly (experimental). |
 | `fluent.panel(name)` | A [[Plotting#Fluent builder|fluent builder]] over an existing panel. |
 
-There is no `user_api` function that lists panels yet. Ask the main window, on the GUI thread:
-
 ```python
-from SciQLop.user_api.gui import get_main_window
-from SciQLop.user_api.threading import invoke_on_main_thread
-
-names = invoke_on_main_thread(lambda: get_main_window().plot_panels())   # ['Panel0', 'Panel1']
-p = plot_panel(names[0])
+flux = create_plot_panel(name="Flux")
+list_plot_panels()            # ['Flux']
+same = plot_panel("Flux")     # find it again later
 ```
 
-Panels are named `Panel0`, `Panel1`, … in creation order. `create_plot_panel()` takes no name.
-
-> [!note] Next release
-> - `create_plot_panel(name="Flux")` names the panel. If the name is taken, it is made unique.
-> - `list_plot_panels()` returns the panel names. Pass one to `plot_panel(name)` to get the panel.
+Without a name, panels are called `Panel0`, `Panel1`, … in creation order.
 
 ## Time, navigation and export
 
@@ -37,6 +30,7 @@ Panels are named `Panel0`, `Panel1`, … in creation order. `create_plot_panel()
 | `panel.duration` | Get or set the duration text of the time-range bar (for example `"1h"`). |
 | `panel.step_forward(n=1)` / `panel.step_backward(n=1)` | Move the time range by `n` steps, like the bar's arrows. |
 | `panel.zoom_limit_seconds` | Widest time span allowed, in seconds. `0` means unlimited. |
+| `panel.catalog_mode` | Get or set the catalog mode: `"view"`, `"jump"` or `"edit"`. |
 | `panel.is_busy()` | `True` while a graph is still fetching data (experimental). |
 | `panel.wait_for_data(timeout=10.0, poll_interval=0.1)` | Waits until nothing is fetching. Returns `False` on timeout (experimental). |
 | `panel.save(path)` | Saves the panel as `.png`, `.pdf`, `.jpg`, `.jpeg` or `.bmp`, picked from the extension. |
@@ -57,11 +51,10 @@ if p.wait_for_data(timeout=30):
 >     p.zoom_limit_seconds = span
 > ```
 
-> [!note] Next release
+> [!note] Coming in 0.15
 > `panel.settle(timeout=None)` waits until the panel shows its data: downloaded, drawn and rescaled. It raises
-> `TimeoutError` after `timeout` seconds. `wait_for_data` now waits for the same thing, so an export right
-> after it no longer shows the old axis range. To make images from a script with no window, see
-> [[Batch quick-looks]].
+> `TimeoutError` after `timeout` seconds. `wait_for_data` will wait for the same thing, so an export right after it
+> no longer shows the old axis range. To make images from a script with no window, see [[Batch quick-looks]].
 
 `save_template("my_layout")` writes `my_layout.json` in the templates folder. A name with a `/` is used as a
 file path instead.
@@ -71,14 +64,26 @@ file path instead.
 | Member | What it does |
 |---|---|
 | `panel.plots` | The panel's plots, top to bottom, as `TimeSeriesPlot`, `XYPlot` or `ProjectionPlot`. |
+| `panel.move_plot(from_index, to_index)` | Moves a plot up or down. Negative indices count from the end. |
 | `panel.remove_plot(i)` | Removes plot `i`. Negative indices count from the end. The plots below slide up. |
 | `panel.add_sub_panel(orientation=Orientation.Horizontal)` | Adds a nested panel and returns it as a `PlotPanel` (experimental). |
 
 ```python
 p.plots[1].y_scale_type = ScaleType.Logarithmic
+p.move_plot(-1, 0)    # bring the last plot to the top
 p.remove_plot(-1)     # drop the last plot
 ```
 
-> [!note] Next release
-> `panel.move_plot(from_index, to_index)` reorders plots. Negative indices count from the end.
+## Your own entries in the panel menu
 
+`register_panel_menu(title, entries)` adds a submenu to every panel's right-click menu. `entries(panel)` returns
+`(label, callback)` pairs. `unregister_panel_menu(title)` removes it.
+
+```python
+from SciQLop.user_api.plot import register_panel_menu
+
+def entries(panel):
+    return [("Save as PNG", lambda: panel.save(f"/tmp/{panel.name}.png"))]
+
+register_panel_menu("My tools", entries)
+```
