@@ -1,5 +1,5 @@
 ---
-title: Virtual Products
+title: Virtual products
 ---
 >[!info] Info to beginners:
 >This tutorial concerns a more "advanced" usage of SciQLop. If you are a beginner with SciQLop, you should probably start looking at the [[Basic Plotting Workflow]] and how to create [[Catalogs]].

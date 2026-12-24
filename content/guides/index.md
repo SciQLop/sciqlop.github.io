@@ -1,10 +1,26 @@
 ---
 title: User guide
+description: One page per SciQLop tool, each shown on a real event.
+cssclasses:
+  - section-page
 ---
-One guide per analysis tool. Each one shows the tool on a real event and covers its options. They assume you know
-the [tutorials](/tutorials/), [[virtual products]] in particular.
+One page per tool. Read the ones you need, in any order.
 
-- [[guides/Graphic primitives|Graphic primitives]]: lines, text, arrows, bands and images on top of the data.
-- [[guides/Annotation layers|Annotation layers]]: marks computed from the data, recomputed as you pan and zoom.
-- [[guides/DSP toolbox|DSP toolbox]]: filtering, resampling, spectrograms and background subtraction on Speasy variables.
-- [[guides/2D histograms|2D histograms]]: density maps of one quantity against another.
+## Using SciQLop
+
+<div class="card-grid">
+  <a class="card" data-no-popover="true" href="/guides/Keyboard-and-mouse"><strong>Keyboard and mouse</strong><span>Every shortcut and gesture on one page.</span></a>
+  <a class="card" data-no-popover="true" href="/guides/Workspaces-and-plugins"><strong>Workspaces and plugins</strong><span>One folder per study, with its own packages. Add data sources and tools.</span></a>
+  <a class="card" data-no-popover="true" href="/guides/AI-assistant"><strong>AI assistant</strong><span>Ask for a plot in plain words.</span></a>
+</div>
+
+## Analysing data in Python
+
+These assume you know the [[virtual products]] tutorial.
+
+<div class="card-grid">
+  <a class="card" data-no-popover="true" href="/guides/Graphic-primitives"><strong>Graphic primitives</strong><span>Lines, text, arrows, bands and images on top of the data.</span></a>
+  <a class="card" data-no-popover="true" href="/guides/Annotation-layers"><strong>Annotation layers</strong><span>Marks computed from the data, updated as you pan and zoom.</span></a>
+  <a class="card" data-no-popover="true" href="/guides/DSP-toolbox"><strong>DSP toolbox</strong><span>Filters, resampling, spectrograms, background removal.</span></a>
+  <a class="card" data-no-popover="true" href="/guides/2D-histograms"><strong>2D histograms</strong><span>Density maps of one quantity against another.</span></a>
+</div>

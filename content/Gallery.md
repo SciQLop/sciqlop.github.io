@@ -71,7 +71,7 @@ A line, a shaded span and text from the graphic-primitives API mark the magnetop
 diffusion region found by Burch et al. (2016). The magnetopause time is read from the ion density,
 not placed by hand.
 
-## Four palettes
+## Light and dark themes
 
 <div class="theme-grid">
 
@@ -85,29 +85,29 @@ not placed by hand.
 
 </div>
 
-The same panel under the light, dark, neutral and space themes, switched at runtime with
-`themes.apply_theme`.
+The same panel under the light, dark, neutral and space themes, four of the eight that
+come with SciQLop. Pick yours in **Settings › Appearance**; it changes right away.
 
-## New in v0.13
+![[sciqlop_theme.png|The whole SciQLop window under one of the themes]]
 
-### AI assistant
+## AI assistant
 
 ![[11-ai-assistant-dock.png]]
 
 The agent dock mid-job. It plotted the panel on the right from a one-sentence request, then checked its own
 work with a screenshot tool before reporting.
 
-### Guided tours
+## Guided tours
 
 ![[12b-guided-tour-add-more-data.png]]
 
 Coach marks walk new users through their first plot, over real content.
 
-### Find any product
+## Find any product
 
 ![[14-products-smart-search.png]]
 
-The sidebar smart search narrows the tree of tens of thousands of products as you type, with hit counts and
+The search box of the Products tab narrows the tree of tens of thousands of products as you type, with hit counts and
 data coverage per node.
 
 ![[13-empty-panel-search-overlay.png]]

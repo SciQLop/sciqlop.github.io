@@ -1,14 +1,12 @@
 ---
 title: Contact
+description: Ask a question, report a bug or suggest a feature.
 ---
-- you want to use SciQLop and don't know how, it does not install, does not run, crashes etc.
-- you use SciQLop but there's something you want to do and don't know how
-- you wish something could be done in SciQLop but is not possible for now
-- etc.
+We are happy to hear from you, whether you are stuck, missing a feature, or just have an idea.
 
-We would love to have your feedback and questions. Please don't hesitate to contact us :
+- **A bug or a feature request:** [open an issue on GitHub](https://github.com/SciQLop/SciQLop/issues/new). It is the
+  best place: others can find the answer later.
+- **Anything else:** write to alexis.jeandet@lpp.polytechnique.fr or nicolas.aunai@lpp.polytechnique.fr.
 
-- send an email to alexis.jeandet@lpp.polytechnique.fr, nicolas.aunai@lpp.polytechnique.fr
-- or better: write a [github issue](https://github.com/SciQLop/SciQLop/issues/new)
-
-
+Something doesn't work? [[troubleshooting|Troubleshooting]] covers the most common problems. When you report one, tell us
+your SciQLop version and your system, and what you did just before.

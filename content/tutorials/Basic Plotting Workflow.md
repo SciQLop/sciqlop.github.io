@@ -1,5 +1,5 @@
 ---
-title: Basic workflow
+title: Basic plotting workflow
 ---
 In this tutorial we will learn how to plot data with SciQLop and the basic GUI interactions that will allow you to explore in situ measurements.
 # Plotting data
@@ -96,16 +96,12 @@ The main advantage of SciQLop is that it allows you to browse data by just inter
 >A new panel will not zoom out beyond one day. This keeps an accidental zoom from downloading months of data. To see more, pick a larger value in the **Zoom limit** box, at the bottom of the panel. The default lives in **Settings**.
 
 ### Zooming in and out
-The following screenshot shows the result of zooming out. The data previously taking the whole window now only appear in the central zone, surrounded by empty areas, because data is being downloaded.
-
-![[zoomingout.png]]
+When you zoom out, the data that filled the window shrinks to the middle, with empty areas on both sides. SciQLop is downloading what is missing.
 
 >[!tip] Download in progress
 >Have you noticed the network activity is showing download is in progress?
 
-Ok data should arrive rapidly since in our example we are plotting low resolution vectors. It should even be almost instantaneous if you have data in cache. Once the download is finished data should appear
-
-We now see the context: our day sat on an interplanetary shock, followed by a day of strong, turbulent field.
+The data comes quickly here, because these vectors have a low resolution. It is almost instantaneous when it is already in the cache. We now see the context: our day sat on an interplanetary shock, followed by a day of strong, turbulent field.
 
 ![[zoomedout.png]]
 
