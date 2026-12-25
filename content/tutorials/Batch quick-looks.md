@@ -63,7 +63,7 @@ panel.time_range = (f"{day}T00:00", f"{day}T23:59:59")
 panel.plot(FGM)
 panel.plot(DENSITY)
 panel.settle(timeout=300)
-panel.save(f"mms1_{day}.png")
+panel.save(f"mms1_{day}.png", width=1200, height=700)
 ```
 
 Run it:
@@ -83,6 +83,7 @@ Three things happen in that script:
    an axis badly scaled.
 2. `panel.settle(...)` waits until the panel shows that data: downloaded, drawn and rescaled.
 3. `panel.save(...)` writes the image. `.png`, `.pdf`, `.jpg` and `.bmp` work, picked from the extension.
+   Without a size, the image is as big as the panel, and the text looks tiny once it is scaled down.
 
 > [!tip] Always `settle()` before `save()`
 > Without it, you save the panel while it is still loading. The image shows empty plots, or the previous
@@ -116,7 +117,7 @@ for i in range(n_days):
     start = first_day + timedelta(days=i)
     panel.time_range = (start, start + timedelta(days=1))
     panel.settle(timeout=300)
-    panel.save(f"mms1_{start:%Y%m%d}.png")
+    panel.save(f"mms1_{start:%Y%m%d}.png", width=1200, height=700)
     print("saved", start.date())
 ```
 

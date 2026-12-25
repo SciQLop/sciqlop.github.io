@@ -7,7 +7,7 @@ import { explorerSort } from "./navigation"
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
-  afterBody: [Component.PrevNext()],
+  afterBody: [Component.PrevNext(), Component.ZoomPictures()],
   footer: Component.Footer({
     links: {
       GitHub: "https://github.com/SciQLop/SciQLop",

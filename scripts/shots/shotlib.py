@@ -14,7 +14,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QCoreApplication, QPoint, QPointF, QRect, QRectF, Qt
 from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen, QPolygonF
-from PySide6.QtWidgets import QTreeView, QWidget
+from PySide6.QtWidgets import QSplitter, QTreeView, QWidget
 
 from SciQLop.user_api import themes
 from SciQLop.user_api.gui import get_main_window
@@ -22,6 +22,7 @@ from SciQLop.user_api.gui import get_main_window
 OUT = Path(os.environ.get("SHOTS_OUT", "."))
 CONTENT = Path(__file__).resolve().parents[2] / "content"
 WINDOW_SIZE = (1470, 923)  # logical px; 2940x1846 at scale 2, the size of the Mac shots
+READABLE_SIZE = (1000, 640)  # for a page: shown in a 750 px column, the text of a wider window is unreadable
 ACCENT = QColor("#ff5a4e")
 
 
@@ -101,10 +102,10 @@ def run_blocks(blocks: list[str], namespace: dict) -> dict:
     return namespace
 
 
-def main_window(theme: str = "dark"):
+def main_window(theme: str = "dark", size: tuple[int, int] = WINDOW_SIZE):
     themes.apply_theme(theme)
     mw = get_main_window()
-    mw.resize(*WINDOW_SIZE)
+    mw.resize(*size)
     mw.show()
     pump(1.0)
     return mw
@@ -231,6 +232,20 @@ class Arrow:
     box: bool = False
 
 
+@dataclass(frozen=True)
+class Box:
+    """A frame around `target`, nothing else."""
+    target: object
+
+
+@dataclass(frozen=True)
+class Drag:
+    """A frame around `source` and an arrow from it to `target`, the label halfway."""
+    source: object
+    target: object
+    label: str
+
+
 def _target_rect(target) -> QRectF:
     if isinstance(target, QWidget):
         return QRectF(rect_in_window(target))
@@ -261,26 +276,55 @@ def _draw_arrow(p: QPainter, start: QPointF, end: QPointF) -> None:
     p.drawPolygon(head)
 
 
-def annotate(pixmap, arrows: list[Arrow]) -> None:
+def _accent_pen() -> QPen:
+    return QPen(ACCENT, 2.5, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin)
+
+
+def _draw_box(p: QPainter, rect: QRectF) -> None:
+    p.setPen(_accent_pen())
+    p.setBrush(Qt.NoBrush)
+    p.drawRoundedRect(rect.adjusted(-4, -4, 4, 4), 6, 6)
+
+
+def _centered_label(p: QPainter, text: str, center: QPointF) -> QRectF:
+    bounds = p.boundingRect(QRectF(0, 0, 600, 200), Qt.AlignLeft | Qt.AlignTop, text)
+    bounds.moveCenter(center)
+    _draw_label(p, bounds, text)
+    return bounds
+
+
+def _draw_drag(p: QPainter, drag: Drag) -> None:
+    source, target = _target_rect(drag.source), _target_rect(drag.target).center()
+    start = _edge_point(source, target, margin=10)
+    _draw_box(p, source)
+    _draw_arrow(p, start, target)
+    _centered_label(p, drag.label, (start + target) / 2)
+
+
+def _draw_labelled_arrow(p: QPainter, a: Arrow) -> None:
+    rect = _target_rect(a.target)
+    bounds = _centered_label(p, a.label, QPointF(*a.label_at))
+    if a.box:
+        _draw_box(p, rect)
+    p.setPen(_accent_pen())
+    _draw_arrow(p, _edge_point(bounds, rect.center(), margin=8),
+                _edge_point(rect, bounds.center(), margin=10 if a.box else 6))
+
+
+def annotate(pixmap, marks: list[Arrow | Box | Drag]) -> None:
     p = QPainter(pixmap)
     p.setRenderHint(QPainter.Antialiasing)
     font = QFont(p.font())
-    font.setPointSizeF(20)
+    font.setPointSizeF(15)
     font.setBold(True)
     p.setFont(font)
-    for a in arrows:
-        rect = _target_rect(a.target)
-        label = QRectF(0, 0, 600, 200)
-        bounds = p.boundingRect(label, Qt.AlignLeft | Qt.AlignTop, a.label)
-        bounds.moveCenter(QPointF(*a.label_at))
-        _draw_label(p, bounds, a.label)
-        p.setPen(QPen(ACCENT, 3.5, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
-        if a.box:
-            p.setBrush(Qt.NoBrush)
-            p.drawRoundedRect(rect.adjusted(-4, -4, 4, 4), 6, 6)
-        start = _edge_point(bounds, rect.center(), margin=8)
-        end = _edge_point(rect, bounds.center(), margin=6 if not a.box else 10)
-        _draw_arrow(p, start, end)
+    for mark in marks:
+        if isinstance(mark, Box):
+            _draw_box(p, _target_rect(mark.target))
+        elif isinstance(mark, Drag):
+            _draw_drag(p, mark)
+        else:
+            _draw_labelled_arrow(p, mark)
     p.end()
 
 
@@ -297,11 +341,48 @@ def _draw_label(p: QPainter, bounds: QRectF, text: str) -> None:
     p.drawText(bounds, Qt.AlignCenter, text)
 
 
-def grab(name: str, arrows: list[Arrow] = ()) -> Path:
+def _catalog_index(tree: QTreeView, name: str):
+    model = tree.model()
+    mine = model.match(model.index(0, 0), Qt.DisplayRole, "My catalogues", 1, Qt.MatchStartsWith)
+    if not mine:
+        return None
+    tree.expand(mine[0])
+    found = model.match(model.index(0, 0, mine[0]), Qt.DisplayRole, name, 1, Qt.MatchStartsWith)
+    return found[0] if found else None
+
+
+def select_catalog(name: str) -> None:
+    tree = get_main_window().catalogs_browser.findChildren(QTreeView)[0]
+    wait_until(lambda: _catalog_index(tree, name) is not None, timeout=20, what=f"catalog {name!r} in the tree")
+    tree.setCurrentIndex(_catalog_index(tree, name))
+    pump(1)
+
+
+def open_catalogs(select: str | None = None, widths: tuple[int, int] = (200, 360)) -> None:
+    """Pin the Catalogs pane left of the panels: catalog tree, then event table, of these widths."""
+    mw = get_main_window()
+    dock = mw.dock_manager.findDockWidget("Catalogs")
+    dock.toggleView(True)
+    dock.setAutoHide(False)  # pinned: the panel shrinks beside it instead of hiding under it
+    dock.raise_()
+    pump(0.5)
+    splitter = dock.dockAreaWidget().parentWidget()
+    splitter.setSizes([sum(widths), splitter.width() - sum(widths)])
+    mw.catalogs_browser.findChildren(QSplitter)[0].setSizes(widths)
+    pump(1)
+    if select:
+        select_catalog(select)
+
+
+def grab(name: str, marks: list[Arrow | Box | Drag] = (), crop: QRect | None = None) -> Path:
+    """`crop` keeps only that part of the window, in logical window coordinates."""
     pump(0.5)
     pixmap = get_main_window().grab()
-    if arrows:
-        annotate(pixmap, list(arrows))
+    if marks:
+        annotate(pixmap, list(marks))
+    if crop is not None:
+        ratio = pixmap.devicePixelRatio()
+        pixmap = pixmap.copy(QRect(crop.topLeft() * ratio, crop.size() * ratio))
     path = OUT / name
     path.parent.mkdir(parents=True, exist_ok=True)
     if not pixmap.save(str(path)):

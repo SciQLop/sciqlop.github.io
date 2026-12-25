@@ -1,30 +1,19 @@
-"""basic plotting/welcome.png: the welcome page, its parts numbered as the tutorial lists them."""
+"""basic plotting/welcome.png: the welcome page, with the one card the tutorial asks to click."""
 # needs: webengine
 import os
 import sys
 
+from PySide6.QtCore import QRect
+
 sys.path.insert(0, os.path.dirname(__file__))
-from shotlib import Arrow, grab, main_window, pump, web_element_rect, web_view  # noqa: E402
+from shotlib import READABLE_SIZE, Box, grab, main_window, pump, web_element_rect, web_view  # noqa: E402
 
-PARTS = [  # (number, CSS selector, label offset from the box's top-left, in logical px)
-    ("1", "#primary-actions > :nth-child(1)", (-16, -16)),
-    ("2", "#primary-actions > :nth-child(2)", (-16, -16)),
-    ("3", "#primary-actions > :nth-child(3)", (-16, -16)),
-    ("4", "#recent-workspaces", (-16, -16)),
-    ("5", "#examples .section-header", (-16, -16)),
-    ("6", "#templates .section-header", (-16, -16)),
-    ("7", "#featured", (-16, -16)),
-]
-
-mw = main_window()
+mw = main_window(size=READABLE_SIZE)
 welcome = mw.dock_manager.findDockWidget("Welcome")
 welcome.toggleView(True)
 welcome.raise_()
 pump(15)  # the page loads the workspaces, templates and the plugin registry
 web_view(welcome).page().runJavaScript("document.getElementById('news-dismiss')?.click()")
 pump(1)
-arrows = []
-for number, selector, (dx, dy) in PARTS:
-    r = web_element_rect(welcome, selector)
-    arrows.append(Arrow(r, number, (r.left() + dx, r.top() + dy), box=True))
-grab("basic plotting/welcome.png", arrows)
+grab("basic plotting/welcome.png", [Box(web_element_rect(welcome, "#primary-actions > :nth-child(1)"))],
+     crop=QRect(0, 0, READABLE_SIZE[0], 376))  # the cards; the workspaces below are for another page

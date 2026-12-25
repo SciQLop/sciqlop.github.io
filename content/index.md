@@ -15,7 +15,7 @@ cssclasses:
   </p>
 </div>
 
-![[01-hero-mms-magnetopause-crossing.png|MMS1 crossing the magnetopause on 16 October 2015: ion spectrum, magnetic field, density, velocity and temperatures on one time axis]]
+![[sciqlop_hero.png|MMS1 crossing the magnetopause on 16 October 2015: ion spectrum, magnetic field, density, velocity and temperatures on one time axis]]
 
 ## Download SciQLop
 
@@ -66,13 +66,20 @@ See what it looks like on real events in the [[Gallery]].
 
 ## Two gestures to start with
 
-Drag a product onto a panel to plot it:
+<div class="gesture-grid">
+<figure>
 
 ![[plot-a-product.svg|Open the Products pane, search for a product, and drag it onto a panel. Its data is plotted.]]
 
-Then use the wheel to move in time, and **Ctrl** + wheel to zoom. SciQLop downloads the data you need as you go:
+<figcaption><strong>Drag to plot.</strong> Drop a product onto a panel. SciQLop downloads the data.</figcaption>
+</figure>
+<figure>
 
 ![[plot-keys-and-wheel.svg|Over a plot, the wheel moves in time and Ctrl plus the wheel zooms.]]
+
+<figcaption><strong>Scroll to travel.</strong> The wheel moves in time, <strong>Ctrl</strong> + wheel zooms.</figcaption>
+</figure>
+</div>
 
 For everything else, press **Ctrl+K** in SciQLop and type what you want.
 

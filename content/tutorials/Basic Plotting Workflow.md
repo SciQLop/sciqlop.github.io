@@ -1,130 +1,107 @@
 ---
 title: Basic plotting workflow
 ---
-In this tutorial we will learn how to plot data with SciQLop and the basic GUI interactions that will allow you to explore in situ measurements.
-# Plotting data
-
-The easiest way to plot data with SciQLop is via the graphical interface. A more advanced workflow will enable you to [[Python API|plot data from Python scripts]] but we are not there yet.
-
-## The welcome page
-
-SciQLop opens on its welcome page. The box at the top filters everything on the page as you type. Below it:
-
-1. **New plot panel** adds an empty plotting area, the starting point of this tutorial.
-2. **JupyterLab** opens a notebook environment inside SciQLop. See [Opening JupyterLab](#opening-jupyterlab) below.
-3. **Take a tour** offers guided walkthroughs of SciQLop's features, right in the interface. **Watch the guides**, new in
-   0.15, shows short animations of the main gestures.
-4. **Recent workspaces**: a workspace keeps your panels, notebooks and installed packages together. Click one
-   to switch to it, or **New workspace** to start a fresh one. The **Resume** bar above reopens the last one.
-5. **Examples**: ready-made notebooks and virtual products. Click to expand, then add one to your workspace.
-6. **Templates**: panels you saved as [[plot templates]]. Click one to open it on any time range.
-7. **Featured plugins**: a few plugins from the Plugin Store. **Browse all** opens the store.
-
-![[welcome.png]]
-
-The welcome page is a tab like the others. If you close it, reopen it from the **View** menu.
-
-## Start window
-
-The screenshot below shows you an empty SciQLop interface from which you can plot data. Three items are important here:
-
-- the **Products** tab on the left side bar, where you can find all data accessible to SciQLop. Hover or click it to open it.
-- the **New plot panel** button, which allows you to add a new plotting area.
-- the **time controls** of the panel. Each panel has its own, in a row at its bottom: a **start time** (UTC) and a **duration**, one day by default.
-
-![[empty.png]]
-
-## Drag and drop products to plot
-
-You are ready to see data?
-- click on **New plot panel**
-- set the start time and the duration in the row at the bottom of the panel
-- click on **Products**
-- explore the product tree and drag and drop the product you want to see onto the plot panel
-
-The two animations below show these steps.
-
-![[new-panel-and-time-range.svg|Click the + button next to the panel tabs (or File › New plot panel). Under the new panel, type a start date and press Enter, then type a duration such as 3h.]]
-
-![[plot-a-product.svg|Open the Products pane with its icon on the left edge, then drag a product onto a panel. SciQLop downloads the data and plots it.]]
-
-Here is the same drag in the real interface:
-
-![[dragndrop.png]]
-
->[!tip] No need to dig through the tree
->An empty panel shows a search box. Type a mission, an instrument or a parameter, like `ACE MAG`, and pick a result to plot it. You can also right-click a product in the tree: the **Plot in...** menu offers the same choices as a drop, without dragging.
-
-SciQLop will download the data for you and display it on the plot panel. Depending on your connection speed and whether you already have data in cache or not this may be either instantaneous or take up to several seconds.
-
-![[plot_one.png]]
-
-If all goes well you should see your data in the plot panel. In the above example we have selected the amplitude of the magnetic field measured by the ACE mission during one day.
-
->[!warning] **You don't see your data, what could have gone wrong?**
->- check your internet connection
->- move the mouse over the data product in the product tree and check the start/stop dates you have chosen are in the data range that should appear under the cursor.
->- Is your product part of the builtin plottable products?
->  
->  
->  It is so easy to get data with SciQLop that sometimes users are a bit ambitious on the start/stop times, and not seeing the data could be that it's just taking a lot of time to download. Drag and dropping a month of MMS burst FPI data cannot and will not be fast ;-)
->
->Check the network activity: click the small ▶ button at the right end of the status bar. It shows live network, CPU and memory usage. If SciQLop is downloading, you should see it there.
-  
- 
-Let's plot another product into the plot panel. We have two options:
-
-- plot **onto the previous plot**: this is typically what you want to do if you have the same units, like plotting burst and non-burst particle density, or perpendicular and parallel temperatures
-- plot in the same plot panel above or below another plot
-
-Choosing between the two options simply consists in where you drop the product once selected from the product tree. Drop it in the middle of a plot to overlay it. Drop it near the top or bottom edge of a plot, where a blue highlight appears, to stack it as a new plot.
-
-![[drop-on-a-panel.svg|The middle of a plot adds the product to it. Its top or bottom edge opens a blue placeholder; drop there for a new plot above or below.]]
-
- In the following, we have chosen to plot the magnetic field vector components in the GSM coordinate system, underneath the magnetic amplitude.
+In this tutorial you plot the magnetic field that the ACE spacecraft measured in the solar wind on a stormy day of May 2023.
+Then you move around in the data. It takes about ten minutes, and no code. This is what you get:
 
 ![[plot_2plots.png]]
 
->[!tip] Hiding curves
->Sometimes it is useful to hide some of the curves displayed on a plot. Let's say here we don't want to see the Bz component. A vector shows one legend entry: click its **▸** marker to list the components. Then **double click a component** and it will hide the associated curve on the plot. Double click again, and the curve will reappear.
->![[hide.png]]
+# Your first plot
 
-## Browse data
+## 1. Open a panel
 
-The main advantage of SciQLop is that it allows you to browse data by just interacting with the plot. Let's zoom out to see the context of the current interval. Doing so depends on your keyboard, either **Cmd-wheel** (macOS) or **Ctrl-wheel**.
+A **panel** is the area that holds your plots. SciQLop starts on its welcome page: click **New plot panel**.
 
->[!tip] Zoom limit
->A new panel will not zoom out beyond one day. This keeps an accidental zoom from downloading months of data. To see more, pick a larger value in the **Zoom limit** box, at the bottom of the panel. The default lives in **Settings**.
+![[welcome.png]]
 
-### Zooming in and out
-When you zoom out, the data that filled the window shrinks to the middle, with empty areas on both sides. SciQLop is downloading what is missing.
+Later, the **+** button next to the tabs or **Ctrl+N** does the same. The rest of the welcome page is described in
+[[Workspaces and plugins#The welcome page|Workspaces and plugins]].
 
->[!tip] Download in progress
->Have you noticed the network activity is showing download is in progress?
+## 2. Choose the time
 
-The data comes quickly here, because these vectors have a low resolution. It is almost instantaneous when it is already in the cache. We now see the context: our day sat on an interplanetary shock, followed by a day of strong, turbulent field.
+The controls at the bottom of the panel set what it shows. Type `2023-05-19 13:56` as the **start time** and press Enter.
+Leave the **duration** at `1d`, one day. Times are in UTC.
+
+![[empty.png]]
+
+> [!watch]- Watch: open a panel and set its time
+> ![[new-panel-and-time-range.svg|Click the + button next to the panel tabs (or File › New plot panel). Under the new panel, type a start date and press Enter, then type a duration such as 3h.]]
+
+## 3. Drag a product onto it
+
+A **product** is something you can plot: a magnetic field, a density, a spectrum. They are all in the **Products** tab, the
+first icon on the left edge.
+
+1. Open **Products** and unfold `speasy › cda › ACE › MAG › AC_H0_MFI`.
+2. Drag **Magnitude** onto the panel.
+
+![[dragndrop.png]]
+
+SciQLop downloads the data and plots it. The first time takes a few seconds. After that, the data is on your computer.
+
+> [!tip] No need to dig through the tree
+> Type a mission, an instrument or a parameter in the search box of the empty panel, like `ACE MAG`, and pick a result. You
+> can also right-click a product in the tree and choose **Plot in...**.
+
+> [!warning]- Nothing shows up?
+> - Leave the mouse over the product in the tree: the tooltip gives the dates it covers. Is your day among them?
+> - Look at the small ▶ button at the right end of the status bar. It shows the network activity: SciQLop may still be
+>   downloading. A month of MMS burst data takes a while.
+> - Check your internet connection.
+>
+> More in [[troubleshooting|Troubleshooting]].
+
+## 4. Add a second plot
+
+Now drag **BGSM**, the field vector, from the same place. Where you drop it matters:
+
+- near the **top or bottom edge** of a plot, where a blue highlight appears, it becomes a new plot above or below. Do this
+  one now.
+- in the **middle** of a plot, it is drawn over what is there. Use it to compare two products with the same unit.
+
+> [!watch]- Watch: where to drop a product
+> ![[drop-on-a-panel.svg|The middle of a plot adds the product to it. Its top or bottom edge opens a blue placeholder; drop there for a new plot above or below.]]
+
+You now have the picture at the top of this page: around 20:30 the field more than
+triples, from 4 to 14 nT, and stays strong for the rest of the day.
+
+# Move around
+
+## Zoom
+
+Hold **Ctrl** (**⌘** on macOS) and turn the wheel. Zoom out to see what came before and after.
+
+A new panel stops at one day, so that a slip of the wheel doesn't download months of data. To go further, pick a larger
+**Zoom limit** at the bottom of the panel. Here are ten days:
 
 ![[zoomedout.png]]
 
-Zooming in is the exact opposite action
+While SciQLop fetches what is missing, the data you had stays in the middle.
 
+## Move in time
 
-### Going forward and backward in time
+Turn the wheel alone, or drag the plot left or right. The buttons at the bottom of the panel step too: **◀** and **▶** move
+by one duration, **|◀** and **▶|** by five.
 
-To see future or past measurements relative to the currently displayed interval, simply press the left mouse button in an empty area of the plot panel and move your mouse in the horizontal direction left/right to move into the future/past respectively. The mouse wheel alone does the same.
+> [!watch]- Watch: the wheel and the keys
+> ![[plot-keys-and-wheel.svg|Over a plot, the wheel moves in time and Ctrl+wheel zooms in time; Shift+wheel zooms vertically. Over an axis, the wheel zooms that axis. Click a plot, then press M to fit it, or L over an axis for a log scale; H hides the selected curve.]]
 
-The arrows at the bottom of the panel step in time too. **◀** and **▶** move by one duration. **|◀** and **▶|** jump by five.
+Three more worth knowing:
 
-As for the zoom-out, data in the past and future times may not be in cache and it can take time to be displayed.
+- **Shift** + wheel zooms the vertical axis, and **M** fits it to the data.
+- The wheel over an axis zooms that axis only.
+- Right-click the panel to fit all plots, export a PNG or a PDF, or copy the Python code that rebuilds it.
 
->[!tip] More wheel tricks
->- **Shift-wheel** zooms the vertical axis.
->- The wheel over an axis zooms that axis only.
->- Press **M** over a plot to autoscale it.
->- Right-click the panel for more: autoscale all plots, equalize plot heights, export as PNG or PDF, or copy the Python code that rebuilds the panel.
+[[Keyboard and mouse]] has the full list.
 
-![[plot-keys-and-wheel.svg|Over a plot, the wheel moves in time and Ctrl+wheel zooms in time; Shift+wheel zooms vertically. Over an axis, the wheel zooms that axis. Click a plot, then press M to fit it, or L over an axis for a log scale; H hides the selected curve.]]
+# Change how it looks
 
+## Hide a curve
+
+A vector has one entry in the legend. Click its **▸** to list the components, then double-click one to hide it. Double-click
+again to bring it back.
+
+![[hide.png]]
 
 ## Plot properties
 
@@ -148,11 +125,12 @@ At the level of the components Bx, By, Bz you will be able to change curve color
 >[!tip] Deleting a panel / plot
 >Deleting a plot or a curve from the currently displayed view is done by pressing the `Delete` key on the selected item in the **Properties** tree. Dragging a plot up or down in that tree reorders the panel.
 
-## Run any command from the keyboard
+# Find any command
 
-Press Ctrl+K (Cmd+K on macOS) to open the command palette. Type a few letters of what you want, such as "new pa" for New plot panel, and press Enter.
+Press **Ctrl+K** (**⌘K** on macOS), type a few letters of what you want, such as "new pa" for **New plot panel**, and press Enter.
 
-![[command-palette.svg|Press Ctrl+K (Cmd+K on macOS) to open the command palette. Type a few letters of what you want, such as "new pa" for New plot panel, and press Enter.]]
+> [!watch]- Watch: the command palette
+> ![[command-palette.svg|Press Ctrl+K (Cmd+K on macOS) to open the command palette. Type a few letters of what you want, such as "new pa" for New plot panel, and press Enter.]]
 
 # Opening JupyterLab
 

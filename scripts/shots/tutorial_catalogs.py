@@ -2,12 +2,13 @@
 import os
 import sys
 
-from PySide6.QtCore import QItemSelectionModel, Qt
-from PySide6.QtWidgets import QSplitter, QTableView, QTreeView
+from PySide6.QtCore import QItemSelectionModel, QRect, Qt
+from PySide6.QtWidgets import QTableView
 
 sys.path.insert(0, os.path.dirname(__file__))
 from mms import DIS_FAST, FGM_SRVY_GSM  # noqa: E402
-from shotlib import Arrow, by_tooltip, grab, main_window, pump, set_labels, settle, wait_until  # noqa: E402
+from shotlib import (Box, by_tooltip, grab, main_window, open_catalogs, pump, rect_in_window,  # noqa: E402
+                     select_catalog, set_labels, settle)
 
 from SciQLop.user_api import TimeRange  # noqa: E402
 from SciQLop.user_api.catalogs import catalogs  # noqa: E402
@@ -21,53 +22,46 @@ MORE = [("2015-10-16T12:58:00", "2015-10-16T12:59:45"), ("2015-10-16T13:05:30", 
 LABELS = [("y2", "Ion energy [eV]"), ("y", "B GSM [nT]"), ("y", "Ni [cm⁻³]"), ("y", "Vi GSE [km/s]")]
 SUB = "catalogs/"
 
-mw = main_window()
-mw.resize(1800, 1000)  # the pane and, in Edit mode, the time bar both need the width
+SIZE = (1400, 800)  # the event table beside a panel, whose time bar needs 790 px
+WIDE = (1800, 1000)  # in Edit mode, the time bar needs the width
+
+mw = main_window(size=SIZE)
 panel = create_plot_panel()
 panel.time_range = VIEW
 for product in ["mms1_dis_energyspectr_omni_fast", None, "mms1_dis_numberdensity_fast", "mms1_dis_bulkv_gse_fast"]:
     panel.plot(DIS_FAST + product if product else FGM_SRVY_GSM)
 settle(panel)
 browser = mw.catalogs_browser
-tree = browser.findChildren(QTreeView)[0]
 table = browser.findChildren(QTableView)[0]
 
 
-def open_catalogs_dock():
-    dock = mw.dock_manager.findDockWidget("Catalogs")
-    dock.toggleView(True)
-    dock.setAutoHide(False)  # pinned: the panel shrinks beside it instead of hiding under it
-    dock.raise_()
-    pump(0.5)
-    splitter = dock.dockAreaWidget().parentWidget()
-    splitter.setSizes([640, splitter.width() - 640])
-    inner = browser.findChildren(QSplitter)[0]  # catalog tree | event table
-    inner.setSizes([240, 400])
-    pump(1)
+def time_bar() -> QRect:
+    return rect_in_window(by_tooltip("Catalog interaction mode").parentWidget())
 
 
-def find_catalog(name: str):
-    model = tree.model()
-    mine = model.match(model.index(0, 0), Qt.DisplayRole, "My catalogues", 1, Qt.MatchStartsWith)
-    if not mine:
-        return []
-    tree.expand(mine[0])
-    return model.match(model.index(0, 0, mine[0]), Qt.DisplayRole, name, 1, Qt.MatchStartsWith)
-
-
-def select_catalog(name: str):
-    wait_until(lambda: find_catalog(name), timeout=20, what=f"catalog {name!r} in the tree")
-    tree.setCurrentIndex(find_catalog(name)[0])
-    pump(1)
-
-
-def shot(name, arrows=()):
+def shot(name):
+    """The window down to the time bar, which these pictures are not about. In View mode: the longer
+    bars of the other modes make the panel wider than its place."""
+    panel.catalog_mode = "view"
     set_labels(panel, LABELS)
-    grab(SUB + name, arrows)
+    pump(0.5)
+    grab(SUB + name, crop=QRect(0, 0, mw.width(), time_bar().top()))
 
 
-open_catalogs_dock()
-shot("catalog_noview_with_data.png")
+def shot_of_time_bar(name):
+    mw.resize(*WIDE)
+    pump(1)
+    bar, mode = time_bar(), by_tooltip("Catalog interaction mode")
+    label = rect_in_window(mode)
+    choice = mode.parentWidget().childAt(mode.geometry().right() + 20, mode.geometry().center().y())
+    left = rect_in_window(panel._get_impl_or_raise()).left()
+    grab(SUB + name, [Box(label.united(rect_in_window(choice)))],
+         crop=QRect(left, bar.top() - 160, mw.width() - left, bar.height() + 170))
+    mw.resize(*SIZE)
+    open_catalogs()
+
+
+open_catalogs()
 
 catalogs.save(CATALOG, [])
 pump(1)
@@ -77,9 +71,7 @@ shot("catalog_view_with_data.png")
 panel.add_catalog_overlay(CATALOG)
 panel.catalog_mode = "edit"
 pump(1)
-mode = by_tooltip("Catalog interaction mode")
-shot("catalog_view_config.png", [Arrow(mode, "Catalog mode: Edit", (mode.mapTo(mw, mode.rect().center()).x() - 330, 560),
-                                       box=True)])
+shot_of_time_bar("catalog_view_config.png")
 
 catalogs.save(CATALOG, [ROUGH])
 pump(2)

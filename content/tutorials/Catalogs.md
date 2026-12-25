@@ -18,8 +18,6 @@ In this tutorial we are going to use SciQLop to create a catalog of events and u
 
 After [[Basic Plotting Workflow|plotting data]], here centered on a nice crossing of the Earth magnetopause by MMS, we start by opening the **Catalogs** tab, on the left side bar next to **Products** and **Properties**.
 
-![[catalog_noview_with_data.png]]
-
 ## The catalog tab
 
 The Catalogs tab has two parts. On the left, a tree of catalogs. On the right, the events of the catalog you select.
@@ -32,7 +30,8 @@ The tree has three sections:
 - **Shared** holds the projects you build with other people. See [[#Sharing catalogs]].
 - **Reference** holds lists you can read but not change: the public catalogues, those of AMDA, and those of your plugins.
 
-![[catalog-tree-sections.svg|The Catalogs pane has three sections. My catalogues holds your own catalogues, and new ones go there. Shared holds the projects shared with other people, yours or theirs. Reference holds read-only lists, such as the public catalogues.]]
+> [!watch]- Watch: the three sections
+> ![[catalog-tree-sections.svg|The Catalogs pane has three sections. My catalogues holds your own catalogues, and new ones go there. Shared holds the projects shared with other people, yours or theirs. Reference holds read-only lists, such as the public catalogues.]]
 
 A colour swatch sits in front of each catalog name. It is the colour of that catalog's events on the plots. Double-click the swatch to pick another colour.
 
@@ -43,7 +42,8 @@ Next, show the catalog on the plot panel. Drag the catalog from the tree and dro
 - right-click the catalog in the tree and choose **Add to panel '…'**
 - right-click the panel, open the **Catalogs** submenu and tick the catalog
 
-![[show-a-catalog.svg|Open the Catalogs pane with its icon on the left edge, then drag a catalog onto a panel. Its events are drawn as coloured spans on every plot.]]
+> [!watch]- Watch: show a catalog on a panel
+> ![[show-a-catalog.svg|Open the Catalogs pane with its icon on the left edge, then drag a catalog onto a panel. Its events are drawn as coloured spans on every plot.]]
 
 ## Creating an event
 
@@ -61,7 +61,8 @@ Set **Catalog mode** to `Edit` and check that **Add to** shows your new catalog.
 2. Move the mouse to the other end of the event.
 3. Click again to finish it. **Esc** cancels.
 
-![[create-an-event.svg|Set the panel's Catalog mode to Edit. Hold Shift and click on a plot to start the event, move, then click again. It is added to the catalog named in "Add to".]]
+> [!watch]- Watch: create an event
+> ![[create-an-event.svg|Set the panel's Catalog mode to Edit. Hold Shift and click on a plot to start the event, move, then click again. It is added to the catalog named in "Add to".]]
 
 The event appears as a coloured zone spanning all plots of the panel, and as a new row in the event table.
 
@@ -73,7 +74,8 @@ We want the event to define the first boundary layer encounter from the magnetos
 
 You can also press the left mouse button in the colored zone representing the event and slide the whole zone left/right to adjust the location of the event. This only works in `Edit` mode. In `View` and `Jump` modes the events are locked.
 
-![[edit-an-event.svg|In Edit mode, drag an edge of an event to resize it or its middle to move it. Right-click it and choose Delete to remove it from its catalog.]]
+> [!watch]- Watch: move, resize or delete an event
+> ![[edit-an-event.svg|In Edit mode, drag an edge of an event to resize it or its middle to move it. Right-click it and choose Delete to remove it from its catalog.]]
 
 Right-click an event for the rest: **Edit attributes…**, **Show in Catalogs**, **Zoom to event**, **Copy start and stop** and **Delete**. Editing and deleting need the `Edit` mode.
 
@@ -98,7 +100,8 @@ However, most of the times, your events will be far in time from one another, po
 
 SciQLop allows users to "jump" from one event to another. To do that, change the **Catalog mode** to `Jump`. In this new mode, you will not be authorized to edit the event position and boundaries as we did above. However, selecting an event in the event table will automatically set the time range of the panel around the selected event.
 
-![[jump-to-an-event.svg|Set the panel's Catalog mode to Jump. Each event picked in the Catalogs pane's list moves the panel to it; with Zoom out at 2, the event fills half the panel.]]
+> [!watch]- Watch: jump from event to event
+> ![[jump-to-an-event.svg|Set the panel's Catalog mode to Jump. Each event picked in the Catalogs pane's list moves the panel to it; with Zoom out at 2, the event fills half the panel.]]
 
 >[!tip] Zoom out
 >The **Zoom out** box, shown in `Jump` mode, sets how much context you get around an event. The visible range is that many times the event duration, centered on the event. The default `×2` leaves half an event of margin on each side. `×1` fills the panel with the event.
@@ -152,7 +155,8 @@ To build a list of events with colleagues, put it in a shared **project**. Every
 2. Right-click **Shared** and choose **New › Project…**, then create catalogs in it.
 3. Right-click the project and choose **Sharing…** to invite people by email. A viewer can only look; an editor can change things.
 
-![[share-a-catalog-project.svg|Signed in to CoCat, right-click a project under Shared in the Catalogs pane and choose Sharing…. Type the person's email, pick a role and click Invite: the invitation waits under Pending invitations.]]
+> [!watch]- Watch: share a project
+> ![[share-a-catalog-project.svg|Signed in to CoCat, right-click a project under Shared in the Catalogs pane and choose Sharing…. Type the person's email, pick a role and click Invite: the invitation waits under Pending invitations.]]
 
 When you sign in, SciQLop offers to move **My catalogues** into your account too. It then follows you to your other computers, and still only you can see it.
 
@@ -171,7 +175,8 @@ SciQLop picks each catalog's colour from a palette of nine colourblind-safe colo
 
 You can also colour the events *within* a catalog: right-click the catalog and open **Color by…**. `Uniform (default)` is one colour for the whole catalog. Choosing a metadata column instead colours each event by its value: one colour per distinct label for text columns (**Category colors…** lets you pick them), a colormap for numeric ones (**Configure colormap…** lets you pick the colormap and its min/max).
 
-![[color-events-by-attribute.svg|Right-click a catalog in the Catalogs pane, open Color by… and pick an attribute such as rating. Each event on the plots takes the colour of its value.]]
+> [!watch]- Watch: colour events by a value
+> ![[color-events-by-attribute.svg|Right-click a catalog in the Catalogs pane, open Color by… and pick an attribute such as rating. Each event on the plots takes the colour of its value.]]
 
 You can also manage catalogs without leaving the plot. Right-click on the panel and open the **Catalogs** submenu. It lists every catalog with a checkbox. Each catalog already shown on the panel gets its own entry on top, with **Remove from panel**, the colour actions and **Color by…**. The **Mode** submenu there switches the catalog mode too.
 

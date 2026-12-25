@@ -50,7 +50,7 @@ def build_panel_from_notebook_code():
     return namespace["panel"]
 
 
-mw = main_window("space")
+mw = main_window(size=(1240, 740))
 lab = open_jupyterlab()
 write_notebook(NOTEBOOK)  # starting Jupyter moved us into the workspace, the server's root
 open_in_lab(lab, NOTEBOOK)

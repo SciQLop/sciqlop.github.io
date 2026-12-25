@@ -7,10 +7,20 @@ description: Keep each study in its own workspace, install Python packages, and 
 A workspace is a folder for one study. It holds your notebooks, its own Python packages and its own choice of plugins.
 What you install in one workspace never breaks another.
 
+## The welcome page
+
 ![[sciqlop_welcome.png]]
 
-The **welcome page** lists your workspaces. From there you can create one, open one, or pick the SciQLop version it
-runs. SciQLop reopens the last one you used; untick **Reopen last workspace** in **Settings › Workspaces** to always
+The box at the top filters everything on the page as you type. Below it:
+
+- **New plot panel**, **JupyterLab**, **Take a tour** and **Watch the guides** (new in 0.15) are the four starting points.
+- **Resume** reopens the last workspace.
+- **Recent workspaces** lists the others. Create one, open one, or pick the SciQLop version it runs.
+- **Examples** are ready-made notebooks and virtual products to add to your workspace.
+- **Templates** are the panels you saved as [[plot templates]].
+- **Featured plugins** shows a few plugins. **Browse all** opens the Plugin Store.
+
+It is a tab like the others. If you close it, reopen it from the **View** menu. SciQLop reopens the last one you used; untick **Reopen last workspace** in **Settings › Workspaces** to always
 start on the default one.
 
 ## Add Python packages

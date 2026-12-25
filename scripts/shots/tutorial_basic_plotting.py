@@ -2,11 +2,11 @@
 import os
 import sys
 
-from PySide6.QtCore import QRect
+from PySide6.QtCore import QPoint, QRect
 
 sys.path.insert(0, os.path.dirname(__file__))
-from shotlib import (Arrow, by_tooltip, collapse_dock, grab, main_window, new_panel_button,  # noqa: E402
-                     product_row, pump, rect_in_window, select_in_inspector, settle, side_tab)
+from shotlib import (READABLE_SIZE, Arrow, Drag, by_tooltip, collapse_dock, grab, main_window,  # noqa: E402
+                     product_row, pump, rect_in_window, select_in_inspector, settle)
 
 from SciQLop.user_api import TimeRange  # noqa: E402
 from SciQLop.user_api.plot import create_plot_panel  # noqa: E402
@@ -17,21 +17,20 @@ ONE_DAY = TimeRange("2023-05-19T13:56", "2023-05-20T13:56")
 TEN_DAYS = TimeRange("2023-05-15T00:00", "2023-05-25T00:00")
 SUB = "basic plotting/"
 
-mw = main_window()
+mw = main_window(size=READABLE_SIZE)
 panel = create_plot_panel()
+panel.time_range = ONE_DAY
 pump(1)
+start, duration = by_tooltip("Start time (UTC)"), by_tooltip("Time window duration")
 grab(SUB + "empty.png", [
-    Arrow(side_tab("Products"), "Products", (150, 140)),
-    Arrow(new_panel_button(), "New plot panel", (420, 150)),
-    Arrow(by_tooltip("Start time (UTC)"), "Start time", (420, 760)),
-    Arrow(by_tooltip("Time window duration"), "Duration", (760, 760)),
+    Arrow(start, "Start time", (rect_in_window(start).center().x() - 60, 520)),
+    Arrow(duration, "Duration", (rect_in_window(duration).center().x() + 60, 520)),
 ])
 
-panel.time_range = ONE_DAY
 row = product_row(MAGNITUDE_PATH)
 panel_area = rect_in_window(panel._get_impl_or_raise())
 grab(SUB + "dragndrop.png", [
-    Arrow(row, "Drag and drop", (panel_area.center().x() + 120, panel_area.center().y() - 180), box=True),
+    Drag(row, panel_area.center() + QPoint(0, 92), "Drag"),
 ])
 
 collapse_dock("Products")
@@ -51,7 +50,7 @@ plot_area = rect_in_window(panel.plots[1]._get_impl_or_raise())
 # The legend wrapper exposes no entry geometry: the Bz row sits at a fixed offset from the
 # plot's top-right corner (measured on this layout).
 bz_row = QRect(plot_area.right() - 118, plot_area.top() + 83, 95, 20)
-grab(SUB + "hide.png", [Arrow(bz_row, "double-click to hide", (bz_row.center().x() - 300, bz_row.center().y() + 110),
+grab(SUB + "hide.png", [Arrow(bz_row, "Double-click to hide", (bz_row.center().x() - 260, bz_row.center().y() + 70),
                               box=True)])
 
 panel.zoom_limit_seconds = 30 * 86400

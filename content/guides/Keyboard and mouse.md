@@ -24,7 +24,8 @@ One to remember: **Ctrl+K** opens the command palette, which finds every other a
 | Right-click an event | The event's menu: edit, zoom, copy, delete (new in 0.15) |
 | **Shift** + click, in `Edit` mode | Start a new event; click again to finish it |
 
-![[plot-keys-and-wheel.svg|Over a plot, the wheel moves in time and Ctrl plus the wheel zooms. M fits the axis under the mouse, L switches it to a log scale.]]
+> [!watch]- Watch: the wheel and the keys
+> ![[plot-keys-and-wheel.svg|Over a plot, the wheel moves in time and Ctrl plus the wheel zooms. M fits the axis under the mouse, L switches it to a log scale.]]
 
 ## Keys, with the mouse over a plot
 

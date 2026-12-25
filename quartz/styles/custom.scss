@@ -46,7 +46,9 @@
     background-color: var(--light);
     text-decoration: none;
     line-height: 1.25;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
 
     &:hover {
       border-color: var(--secondary);
@@ -69,14 +71,67 @@
   font-size: 0.9rem;
 }
 
-// Gallery page (Gallery.md)
-body[data-slug="Gallery"] article {
+// Screenshots and plots are framed; animations (SVG) draw their own window
+article img[src$=".png"] {
+  max-width: 100%;
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+}
+
+// An SVG shown as an image reads light or dark from its element: follow the site's switch, not the system
+article img[src$=".svg"] {
+  color-scheme: light;
+}
+
+:root[saved-theme="dark"] article img[src$=".svg"] {
+  color-scheme: dark;
+}
+
+// "> [!watch]- Watch: ...": an animated drawing, folded, so it never competes with a screenshot
+.callout[data-callout="watch"] {
+  --color: var(--secondary);
+  --border: var(--lightgray);
+  --bg: transparent;
+  --callout-icon: url('data:image/svg+xml; utf8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22a11 11 0 1 0 0-22zM9.5 7.5v9l7-4.5z"></path></svg>');
+
   img {
-    max-width: 100%;
-    border: 1px solid var(--lightgray);
-    border-radius: 6px;
+    display: block;
+    width: 100%;
+    max-width: 34rem;
+    margin: 0.5rem auto;
+  }
+}
+
+// The two animations of the landing page, side by side
+.gesture-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin: 1rem 0 1.5rem;
+
+  figure,
+  p {
+    margin: 0;
   }
 
+  img {
+    width: 100%;
+    margin: 0;
+  }
+
+  figcaption {
+    color: var(--darkgray);
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Gallery page (Gallery.md)
+body[data-slug="Gallery"] article {
   p:has(> img) + p {
     color: var(--darkgray);
     font-size: 0.95rem;
@@ -139,26 +194,79 @@ body[data-slug="Gallery"] article {
     text-align: center;
   }
 
-  .t { fill: var(--d-fg); }
-  .tb { fill: var(--d-fg); font-weight: 600; }
-  .ts { fill: var(--d-muted); font-size: 11px; }
-  .c { text-anchor: middle; }
+  .t {
+    fill: var(--d-fg);
+  }
+  .tb {
+    fill: var(--d-fg);
+    font-weight: 600;
+  }
+  .ts {
+    fill: var(--d-muted);
+    font-size: 11px;
+  }
+  .c {
+    text-anchor: middle;
+  }
 
-  .panel { fill: var(--d-panel); stroke: var(--d-line); }
-  .line { stroke: var(--d-muted); stroke-width: 1.5; fill: none; }
-  .dash { stroke-dasharray: 4 3; }
-  .arrow { stroke: var(--d-muted); stroke-width: 1.5; fill: none; marker-end: url(#uh-arrow); }
-  .arrowhead { fill: var(--d-muted); }
+  .panel {
+    fill: var(--d-panel);
+    stroke: var(--d-line);
+  }
+  .line {
+    stroke: var(--d-muted);
+    stroke-width: 1.5;
+    fill: none;
+  }
+  .dash {
+    stroke-dasharray: 4 3;
+  }
+  .arrow {
+    stroke: var(--d-muted);
+    stroke-width: 1.5;
+    fill: none;
+    marker-end: url(#uh-arrow);
+  }
+  .arrowhead {
+    fill: var(--d-muted);
+  }
 
-  .blue { fill: var(--d-blue-soft); stroke: var(--d-blue); }
-  .orange { fill: var(--d-orange-soft); stroke: var(--d-orange); }
-  .green { fill: var(--d-green-soft); stroke: var(--d-green); }
-  .red { fill: var(--d-red-soft); stroke: var(--d-red); }
-  .violet { fill: var(--d-violet-soft); stroke: var(--d-violet); }
-  .text-blue { fill: var(--d-blue); font-weight: 600; }
-  .text-orange { fill: var(--d-orange); font-weight: 600; }
-  .text-green { fill: var(--d-green); font-weight: 600; }
-  .text-violet { fill: var(--d-violet); font-weight: 600; }
+  .blue {
+    fill: var(--d-blue-soft);
+    stroke: var(--d-blue);
+  }
+  .orange {
+    fill: var(--d-orange-soft);
+    stroke: var(--d-orange);
+  }
+  .green {
+    fill: var(--d-green-soft);
+    stroke: var(--d-green);
+  }
+  .red {
+    fill: var(--d-red-soft);
+    stroke: var(--d-red);
+  }
+  .violet {
+    fill: var(--d-violet-soft);
+    stroke: var(--d-violet);
+  }
+  .text-blue {
+    fill: var(--d-blue);
+    font-weight: 600;
+  }
+  .text-orange {
+    fill: var(--d-orange);
+    font-weight: 600;
+  }
+  .text-green {
+    fill: var(--d-green);
+    font-weight: 600;
+  }
+  .text-violet {
+    fill: var(--d-violet);
+    font-weight: 600;
+  }
 }
 
 :root[saved-theme="dark"] .uh-diagram {
