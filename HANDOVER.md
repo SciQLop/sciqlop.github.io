@@ -21,7 +21,7 @@ content/
   whats-new.md      release highlights
   under-the-hood.md  Ecosystem.md  Teaching.md  Contact.md  workshlops/
 scripts/
-  check-links.py    after a build: every internal link, section, picture
+  check-links.py    after a build: every internal link, section, picture, picture size and stray [[
   bump-release.sh   refresh the fallback release links and check the URLs
   sync-guides.sh    copy SciQLop's animated guides here (never edit the copies)
   shots/            scripted screenshots, see its README

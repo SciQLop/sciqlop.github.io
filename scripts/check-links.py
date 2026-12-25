@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Check every internal link, anchor, image and video of the built site.
 
+Also reports pictures without a size (the page jumps while they load, so section links
+land in the wrong place) and link code left as is in the text.
+
     npx quartz build && scripts/check-links.py
 
 External links are listed with --external, not fetched.
@@ -13,6 +16,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
 SITE = "https://site.local/"
 SCHEMES_LEFT_ALONE = {"mailto", "data", "javascript"}
+VERBATIM = {"code", "pre", "script", "style"}
 
 
 class Page(HTMLParser):
@@ -20,6 +24,8 @@ class Page(HTMLParser):
         super().__init__()
         self.ids: set[str] = set()
         self.targets: list[str] = []
+        self.flaws: list[str] = []
+        self.verbatim_depth = 0
         self.redirect = 'http-equiv="refresh"' in html
         self.feed(html)
 
@@ -32,6 +38,18 @@ class Page(HTMLParser):
             self.targets.append(attrs[wanted])
         if tag == "video" and attrs.get("poster"):
             self.targets.append(attrs["poster"])
+        if tag == "img" and not (attrs.get("width") or "").isdigit():
+            self.flaws.append(f"{attrs.get('src')}  (picture without a size)")
+        if tag in VERBATIM:
+            self.verbatim_depth += 1
+
+    def handle_endtag(self, tag):
+        if tag in VERBATIM:
+            self.verbatim_depth -= 1
+
+    def handle_data(self, data):
+        if "[[" in data and not self.verbatim_depth:
+            self.flaws.append(f"{data.strip()[:60]}  (raw link code)")
 
 
 def file_for(url_path: str) -> Path | None:
@@ -68,9 +86,12 @@ def main() -> int:
             if reason:
                 failures += 1
                 print(f"{file.relative_to(PUBLIC)}: {target}  ({reason})")
+        for flaw in page.flaws:
+            failures += 1
+            print(f"{file.relative_to(PUBLIC)}: {flaw}")
     if "--external" in sys.argv:
         print(*sorted({t for p in checked.values() for t in p.targets if t.startswith("http")}), sep="\n")
-    print(f"{len(checked)} pages checked, {failures} broken links")
+    print(f"{len(checked)} pages checked, {failures} problems")
     return 1 if failures else 0
 
 

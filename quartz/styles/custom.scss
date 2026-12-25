@@ -375,3 +375,60 @@ footer ul {
     white-space: nowrap;
   }
 }
+
+// Folded from the start: the script folds them only after the page has scrolled to its section
+.callout.is-collapsed > .callout-content {
+  grid-template-rows: 0fr;
+}
+
+// Long code lines wrap, indented under their line number: a line cut at the edge hides what to type
+article pre > code > [data-line] {
+  $hang: 2ch;
+
+  position: relative;
+  padding-left: calc(2.25rem + #{$hang});
+  text-indent: calc(-1 * #{$hang});
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  &::before {
+    position: absolute;
+    left: 0.25rem;
+    text-indent: 0;
+  }
+}
+
+// The link symbol of a heading takes no room, or a heading as wide as the page gets an empty line
+article :is(h1, h2, h3, h4)[id] {
+  position: relative;
+
+  > a[role="anchor"] {
+    position: absolute;
+  }
+}
+
+// A long name in a table may break, so it can't squeeze the explanation next to it
+article td code {
+  overflow-wrap: anywhere;
+}
+
+article td:first-child:has(code) {
+  min-width: min(7.5rem, 28vw);
+}
+
+article td:first-child:nth-last-child(2):has(code) {
+  min-width: min(13rem, 28vw);
+}
+
+article td:not(:first-child):not(:last-child):has(code) {
+  min-width: min(9rem, 34vw);
+}
+
+article td:last-child {
+  min-width: min(14rem, 38vw);
+}
+
+// The browser would write "pip install py-cdfpp": a dash that is not in the command
+article code {
+  hyphens: none;
+}
