@@ -14,15 +14,15 @@ Looking for one thing in particular? Find it here. Or press **Ctrl+K** on this s
 ## Find and plot data
 
 - **Find a mission or an instrument**: type its name in an empty panel or in the Products tab:
-  [[Basic Plotting Workflow]]
+  [[Basic Plotting Workflow#3. Drag a product onto it|Drag a product]]
 - **Put two products on the same plot**: drop the second one in the middle of the plot:
-  [[Basic Plotting Workflow]]
-- **Hide a curve, change its colour**: click the curve and open **Properties**: [[Basic Plotting Workflow]]
-- **Zoom one axis, or switch it to a log scale**: [[Keyboard and mouse]]
+  [[Basic Plotting Workflow#4. Add a second plot|Add a second plot]]
+- **Hide a curve, change its colour**: click the curve and open **Properties**: [[Basic Plotting Workflow#Change how it looks|Change how it looks]]
+- **Zoom one axis, or switch it to a log scale**: put the mouse over it, then turn the wheel or press **L**: [[Keyboard and mouse]]
 - **Draw an orbit around a planet**, with its magnetopause and bow shock: [[Planetary scenes]]
 - **Draw a hodogram**: [[Plots and graphs#`ProjectionPlot`|Projection plots]]
 - **Plot a particle distribution**: [[Plotting#Data with several axes]]
-- **Compare with the previous solar rotation**: `time_offset`: [[Plotting#Plotting a product: `plot_product`]]
+- **Compare with 27 days earlier**, one solar rotation: use `time_offset`: [[Plotting#Plotting a product: `plot_product`|Plotting a product]]
 - **Plot one quantity against another**: [[guides/2D histograms|2D histograms]]
 - **Read values under the mouse**: turn on the crosshair with **Ctrl+Shift+H**
 - **Open my own CDF file**: install the CDF Workbench plugin: [[Workspaces and plugins#Plugins|Plugins]]

@@ -3,8 +3,6 @@ title: 2D histograms
 aliases:
   - tutorials/2D-histograms
 ---
-# 2D histograms
-
 `PlotPanel.histogram2d` bins `(x, y)` samples into a density map. It is the tool for "is this one population or two?"
 questions where a scatter plot would just be a blob. You can feed it static arrays, or a callback that SciQLop re-runs
 every time the panel's time range changes.
@@ -40,7 +38,7 @@ def density_vs_tperp(start, stop):
 
 
 p = create_plot_panel()
-p.zoom_limit_seconds = 3 * 86400  # a new panel shows one day at most
+p.zoom_limit_seconds = 3 * 86400  # without it, a panel stops at one day
 p.time_range = TimeRange("2015-10-16T00:00:00", "2015-10-19T00:00:00")
 
 xy_plot, hist = p.histogram2d(density_vs_tperp, x_bins=100, y_bins=100,

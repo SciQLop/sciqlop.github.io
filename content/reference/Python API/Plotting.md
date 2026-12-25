@@ -1,6 +1,9 @@
 ---
 title: Plotting
 ---
+The examples use the panel `p` and the paths `FGM` and `DENSITY` defined in
+[[Python API#A first panel|A first panel]].
+
 ## One entry point: `panel.plot`
 
 `panel.plot(...)` looks at what you give it and calls the matching typed method.
@@ -30,8 +33,9 @@ Anything else `plot()` cannot read raises `ValueError: plot() could not interpre
 ## Plotting a product: `plot_product`
 
 ```python
-plot, graph = p.plot_product(product, plot_index=-1, *, plot_type=PlotType.TimeSeries,
-                             graph_type=GraphType.Line, product_inputs=None, **kwargs)
+plot, graph = p.plot_product(
+    product, plot_index=-1, *, plot_type=PlotType.TimeSeries,
+    graph_type=GraphType.Line, product_inputs=None, **kwargs)
 ```
 
 - `product` is a path or a `VirtualProduct`.
@@ -52,7 +56,7 @@ example:
 p.plot_product(FGM, plot_index=0, time_offset=-27 * 86400)
 ```
 
-The data is fetched `time_offset` later, here 27 days earlier, and drawn at the panel's time. The legend shows the shift.
+The offset is in seconds. A negative one takes older data, here from 27 days before, and draws it at the panel's time. The legend shows the shift.
 
 ### Data with several axes
 
@@ -67,10 +71,11 @@ Right-click the plot and choose **Reduce** to change your mind later. A saved te
 ## Plotting arrays: `plot_data`
 
 ```python
-plot, graph = p.plot_data(x, y=None, z=None, plot_index=-1, *, labels=None, name=None,
-                          plot_type=PlotType.TimeSeries, graph_type=GraphType.Line,
-                          colors=None, y_log_scale=False, z_log_scale=False,
-                          line_style=None, **kwargs)
+plot, graph = p.plot_data(
+    x, y=None, z=None, plot_index=-1, *, labels=None, name=None,
+    plot_type=PlotType.TimeSeries, graph_type=GraphType.Line,
+    colors=None, y_log_scale=False, z_log_scale=False,
+    line_style=None, **kwargs)
 ```
 
 What gets drawn depends on the shapes:
@@ -111,9 +116,10 @@ plot, cmap = p.plot_data(t, energy, flux, y_log_scale=True, z_log_scale=True)
 The function is called again every time the panel's time range changes.
 
 ```python
-plot, graph = p.plot_function(f, plot_index=-1, *, labels=None, name=None,
-                              plot_type=PlotType.TimeSeries, graph_type=GraphType.Line,
-                              colors=None, y_log_scale=False, z_log_scale=False, **kwargs)
+plot, graph = p.plot_function(
+    f, plot_index=-1, *, labels=None, name=None,
+    plot_type=PlotType.TimeSeries, graph_type=GraphType.Line,
+    colors=None, y_log_scale=False, z_log_scale=False, **kwargs)
 ```
 
 - `f(start, stop)` gets epoch seconds as floats.
@@ -122,6 +128,7 @@ plot, graph = p.plot_function(f, plot_index=-1, *, labels=None, name=None,
 - `name` defaults to the function's name, unless it is a lambda.
 
 ```python
+import numpy as np
 import speasy as spz
 
 def b_total(start, stop):
@@ -209,9 +216,10 @@ wf.gain = 2.0
 `panel.histogram2d(...)` bins `(x, y)` samples into a density map, in a new XY plot.
 
 ```python
-xy_plot, hist = p.histogram2d(x, y, name="histogram", x_bins=100, y_bins=100,
-                              x_bin_strategy=BinStrategy.Linear, y_bin_strategy=BinStrategy.Linear,
-                              z_log_scale=False, gradient=None, plot_index=-1)
+xy_plot, hist = p.histogram2d(
+    x, y, name="histogram", x_bins=100, y_bins=100,
+    x_bin_strategy=BinStrategy.Linear, y_bin_strategy=BinStrategy.Linear,
+    z_log_scale=False, gradient=None, plot_index=-1)
 ```
 
 Give it two arrays, or a function `f(start, stop) -> (x, y)` that follows the panel's time range. The full story is

@@ -70,16 +70,19 @@ The **Add event** button above the event table is another way. It drops an event
 
 ![[one_event.png]]
 
-We want the event to define the first boundary layer encounter from the magnetosphere. To do that, click on the left (resp. right) border of the event, the light blue line should turn into a darker blue, indicating the border is now selected. Just select it and slide it to the right (resp. left). Notice the `start` and `stop` times in the event table dynamically change as you slide the borders.
+Now adjust it. It should cover the short burst of denser plasma around 13:04:30:
 
-You can also press the left mouse button in the colored zone representing the event and slide the whole zone left/right to adjust the location of the event. This only works in `Edit` mode. In `View` and `Jump` modes the events are locked.
+- **Move a border**: click it to select it, then drag it.
+- **Move the whole event**: drag the coloured zone.
+
+The `start` and `stop` times in the table follow. This only works in `Edit` mode: in `View` and `Jump` modes the events are locked.
 
 > [!watch]- Watch: move, resize or delete an event
 > ![[edit-an-event.svg|In Edit mode, drag an edge of an event to resize it or its middle to move it. Right-click it and choose Delete to remove it from its catalog.]]
 
 Right-click an event for the rest: **Edit attributes…**, **Show in Catalogs**, **Zoom to event**, **Copy start and stop** and **Delete**. Editing and deleting need the `Edit` mode.
 
-One great advantage of SciQLop is that zooming in and out is super efficient therefore precisely defining the start and stop times of the events is super easy. Here is the event selected precisely on a zoom around it.
+To be precise, zoom in before you drag. Here is the same event, adjusted on a two-minute view:
 
 ![[one_event_zoomed.png]]
 
@@ -88,17 +91,15 @@ You can also type the times: double-click a `start` or `stop` cell in the event 
 > [!tip] Nothing to save
 > Every change is stored as you make it.
 
-Let's continue to add more events, the following screenshot shows two additional ones:
+Add two more events the same way:
 
 ![[three_events.png]]
 
 ## Reviewing events
 
-Now we have multiple events in our new catalog. Say we want to review them one by one, that is, inspecting some data for the time intervals of each of the events. In the case of the above dummy catalog, all three events are close to each other so what you would probably do is scrolling in time and zooming around each of them.
+Your three events are close to each other. In a real catalog they can be years apart, and scrolling from one to the next would download everything in between.
 
-However, most of the times, your events will be far in time from one another, possibly months or even years apart. Scrolling in time would not be a smart option as it would trigger lots of useless downloads.
-
-SciQLop allows users to "jump" from one event to another. To do that, change the **Catalog mode** to `Jump`. In this new mode, you will not be authorized to edit the event position and boundaries as we did above. However, selecting an event in the event table will automatically set the time range of the panel around the selected event.
+Jump instead. Set **Catalog mode** to `Jump`, then select an event in the table: the panel moves to it. In this mode the events are locked.
 
 > [!watch]- Watch: jump from event to event
 > ![[jump-to-an-event.svg|Set the panel's Catalog mode to Jump. Each event picked in the Catalogs pane's list moves the panel to it; with Zoom out at 2, the event fills half the panel.]]
@@ -108,13 +109,11 @@ SciQLop allows users to "jump" from one event to another. To do that, change the
 
 ![[jump_one_event.png]]
 
-In above screenshot, we selected the first event on the list.
-
-Now, selecting events one after the other, either by clicking on it, or with the arrow keys of your keyboard, will jump from one event to the next, letting you review tons of events in no time.
+Here the first event of the list is selected. Press the down arrow key to go to the next one, and so on through the whole list.
 
 ## Renaming and metadata
 
-Let us now rename our catalog, and also set some metadata. Everything happens in the Catalogs tab:
+Everything happens in the Catalogs tab:
 
 - To rename a catalog, double-click its name, or right-click it and choose **Rename…**.
 - To edit an event's metadata, edit its cell in the event table. Select several rows before editing a cell, and the new value goes to all of them.

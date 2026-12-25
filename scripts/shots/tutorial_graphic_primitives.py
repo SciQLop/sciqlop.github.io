@@ -3,12 +3,12 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from shotlib import main_window, pump, run_blocks, save_panel, settle, tutorial_code  # noqa: E402
+from shotlib import GUIDE_SIZE, main_window, pump, run_blocks, save_panel, settle, tutorial_code  # noqa: E402
 
 LOGO = "/home/jeandet/Documents/prog/SciQLop/SciQLop/resources/icons/SciQLop-150x150.png"
 panel, marks, bands, ellipse, *_ = tutorial_code("Graphic primitives", {"/path/to/logo.png": LOGO})
 
-main_window()
+main_window(size=GUIDE_SIZE)
 ns = run_blocks([panel], {})
 settle(ns["p"])
 run_blocks([marks], ns)

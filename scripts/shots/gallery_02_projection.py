@@ -20,7 +20,7 @@ r = spz.get_data("cda/MMS1_FGM_SRVY_L2/mms1_fgm_r_gsm_srvy_l2", MMS_DAY.start(),
 t = r.time.astype("datetime64[ns]").astype("int64") / 1e9
 xyz = np.ascontiguousarray(r.values[:, :3] / EARTH_RADIUS_KM)
 
-main_window()
+main_window(theme="light", size=(1200, 560))  # dark blue to dark red doesn't show on a dark background
 panel = create_plot_panel()
 panel.time_range = MMS_DAY
 proj, curve = panel.plot_data(t, xyz, plot_type=PlotType.Projection,
@@ -28,6 +28,7 @@ proj, curve = panel.plot_data(t, xyz, plot_type=PlotType.Projection,
 settle(panel)
 impl = proj._get_impl_or_raise()
 impl.set_time_color_enabled(True)
+curve.line_width = 3
 proj.set_x_range(-5.5, 10.2)
 proj.set_y_range(-5.5, 10.2)
 pump(2)

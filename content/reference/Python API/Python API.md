@@ -1,5 +1,5 @@
 ---
-title: Python API
+title: Python API basics
 aliases:
   - tutorials/Python-user-API
   - reference/Python-API/Next-release-API-changes

@@ -9,11 +9,11 @@ notebooks, or pipelines.
 Curious how the pieces fit together and why they are fast? See [[under-the-hood|Under the hood]].
 
 ```
-        SciQLop            ← desktop app: plots, catalogs, notebooks, plugins, AI
-  SciQLopPlots · NeoQCP    ← GPU-accelerated scientific plotting (C++/Qt, Python bindings)
-        Speasy             ← data access: 70+ missions, 65 000+ products
-  CDFpp · PyISTP · cocat   ← file formats, metadata, collaborative catalogs
- speasy_proxy · SciQLop-cache  ← local cache and shared community cache
+SciQLop                       the desktop application
+SciQLopPlots · NeoQCP         plotting on the GPU
+Speasy                        data from 70+ missions
+CDFpp · PyISTP · cocat        files, metadata, catalogs
+speasy_proxy · SciQLop-cache  shared and local caches
 ```
 
 ## Data access — [Speasy](https://github.com/SciQLop/speasy)

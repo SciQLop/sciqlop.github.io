@@ -108,7 +108,7 @@ plots:
 | `graph_type` | text | The kind of graph SciQLop drew. |
 | `knobs` | mapping | The product's adjustable inputs: virtual-product knobs, AMDA template arguments, or the `coordinate_system` of a trajectory. |
 | `y_axis` | `y` or `y2` | New in 0.15: the axis the product is drawn against. A spectrogram is always on `y2`; a line keeps the axis it was on. |
-| `time_offset` | number | New in 0.15: seconds. The data is fetched that much later and drawn at the panel's time. |
+| `time_offset` | number | New in 0.15: seconds. Draws data from another time at the panel's time: a negative number takes older data. |
 | `reduce` | list | New in 0.15: how to bring data with several axes down to a line or a spectrogram, for example `[{op: mean, axis: phi}, {op: mean, axis: theta}]`. The operations are `isel`, `sel`, `sum`, `mean` and `integrate`. |
 
 Loading a template uses `path`, `knobs` and, from 0.15, `y_axis`, `time_offset` and `reduce`; `label`, `kind`, `speasy_id` and `graph_type` record what

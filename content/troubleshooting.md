@@ -15,7 +15,7 @@ description: What to do when SciQLop does not start, shows no data, loses events
 1. **Is there data at that time?** Many products only exist for a few years, and burst data for a few minutes. When the
    panel is outside a product's range, SciQLop says so and offers to go to its first or last data.
 2. **Is the archive up?** Try a product from another provider. When a whole archive is down, all you can do is wait.
-3. **Is it your own function?** Read the red message over the plot. For a virtual product, add `--debug` to `%%vp`: it
+3. **Is it your own function?** Read the red message over the plot. For a virtual product made with `%%vp` ([[Magics and tracing|magics]]), add `--debug`: it
    prints what went in, what came out, and which line failed.
 
 ## A product is not in the tree
@@ -27,7 +27,7 @@ description: What to do when SciQLop does not start, shows no data, loses events
 
 ## My events disappeared
 
-If they are still in the Catalogs tab but not on the plot, the catalog is not shown on that panel: drag it there.
+If they are still in the Catalogs tab but not on the plot, the catalog is not shown on that panel. Drag it from the tab onto the panel.
 
 **After updating to 0.15**, your catalogs move to **My catalogues**. If you are signed in to CoCat, they are in your
 account. To import them again, right-click **My catalogues** and choose **Import tscat catalogues**.

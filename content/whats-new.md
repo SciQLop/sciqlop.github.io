@@ -2,7 +2,7 @@
 title: What's New
 ---
 
-Highlights of recent SciQLop releases. Full details in the
+The highlights of each release. For every detail, see the
 [changelog](https://github.com/SciQLop/SciQLop/blob/main/CHANGELOG.md) and
 [GitHub releases](https://github.com/SciQLop/SciQLop/releases).
 

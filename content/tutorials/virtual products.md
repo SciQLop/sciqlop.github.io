@@ -1,25 +1,15 @@
 ---
 title: Virtual products
 ---
->[!info] Info to beginners:
->This tutorial concerns a more "advanced" usage of SciQLop. If you are a beginner with SciQLop, you should probably start looking at the [[Basic Plotting Workflow]] and how to create [[Catalogs]].
+You need a quantity that no archive serves: a plasma frequency, a field in another frame, an instability threshold. Write it as a short Python function, and SciQLop plots it like any other product. That is a **virtual product**.
 
-In the [[Basic Plotting Workflow]] tutorial, we have plotted data that is accessible from the product tree and proposed by web services. Although tens of thousands of products are readily available in there, you may quickly feel limited as your research workflow will sooner or later require plotting quantities that are more complex than data proposed by mission servers.
+This tutorial computes one from MMS data, the mirror mode threshold. You need a little Python, and the [[Basic Plotting Workflow]].
 
-For instance, you may want to plot, along with "regular" data from servers:
+# How it works
 
-- the result of a mathematical expression such as the local plasma frequency, or the firehose or mirror instability threshold, or the components of the local $\mathbf{E}\times\mathbf{B}$ velocity
-- the magnetic field components, transformed into another coordinate system
-- a pitch angle spectrogram for a specific energy band from the distribution function
-- etc.
+Two steps:
 
-In this tutorial we will discover a great feature of SciQLop that will allow you *to plot basically anything you want*, provided you can write a little bit of Python.
-
-# What is a virtual product?
-
-A virtual product is like a "normal" data product you get from the product tree, but instead *comes from running a user defined Python function*. It is very simple to make a virtual product and interact with it:
-
-- define a Python function that takes two arguments `start` and `stop`, the time interval for which the product is computed
+- write a function that takes `start` and `stop`, and returns the data between them
 
 ```python
 def mirror_mode_threshold(start, stop):
@@ -27,42 +17,39 @@ def mirror_mode_threshold(start, stop):
     return my_prod
 ```
 
-- let SciQLop know about your function by creating a virtual product:
+- tell SciQLop about it:
 
 ```python
-create_virtual_product("mms_vprods/mms1/mirror",
-                       mirror_mode_threshold,
-                       VirtualProductType.Scalar,
-                       labels=["Mirror mode threshold"])
+create_virtual_product(
+    "mms_vprods/mms1/mirror", mirror_mode_threshold,
+    VirtualProductType.Scalar, labels=["Mirror mode threshold"])
 ```
 
-don't worry we will explain this in more details below. Essentially this will add a product in the product tree at the path `mms_vprods/mms1/mirror`, which you can now drag and drop in a plot panel as any other product. SciQLop will call your function passing the window's time interval as argument and display the result. It's as simple as that.
+The product appears in the Products tab, under `mms_vprods/mms1/mirror`. Drag it onto a panel. SciQLop calls your function with the panel's time range, again each time you move. The rest of this page fills in the function.
 
 
 # Open a Jupyter notebook
 
-Jupyter notebooks are embedded in SciQLop to let you interact with the software. Open JupyterLab from **Tools › Open JupyterLab**, then click on "Python 3 (jupyqt)" under "Notebook" to open a new notebook. This notebook runs inside SciQLop, so it can drive it.
+Open JupyterLab from **Tools › Open JupyterLab**, then click **Python 3 (jupyqt)** under **Notebook**. This notebook runs inside SciQLop, so it can drive it.
 
 ![[jupyterlab.png]]
 
 ## Mirror mode instability threshold
 
-Let's investigate the mirror mode instability with SciQLop. The formula is:
+A plasma whose ions are hotter across the magnetic field than along it can grow mirror waves. The quantity to watch is:
 
 $$
 C = \beta_\perp\left(\frac{T_\perp}{T_\parallel}-1\right)
 $$
 with $\beta_\perp = 2\mu_0P_\perp/B^2$
 
-We aim at plotting $C$ as a regular product along with other products.
-
-In our notebook let's first import SciQLop packages for virtual product definition
+The plasma is unstable when $C$ is above 1. Import what creates a virtual product:
 
 ```python
 from SciQLop.user_api.virtual_products import create_virtual_product, VirtualProductType
 ```
 
-then import Speasy to download and manipulate data, as well as SciPy:
+Then Speasy, to get the data, and SciPy, for the physical constants:
 
 ```python
 from speasy import SpeasyVariable
@@ -71,16 +58,16 @@ import speasy as spz
 import scipy.constants as cst
 ```
 
-
-here comes our mirror mode threshold function:
+The function:
 
 ```python
 def mirror_mode_threshold(start_time: float, stop_time: float) -> SpeasyVariable | None:
-    mms1_products = spz.inventories.data_tree.cda.MMS.MMS1
-    products = [mms1_products.DIS.MMS1_FPI_FAST_L2_DIS_MOMS.mms1_dis_temppara_fast,
-                mms1_products.DIS.MMS1_FPI_FAST_L2_DIS_MOMS.mms1_dis_tempperp_fast,
-                mms1_products.FGM.MMS1_FGM_SRVY_L2.mms1_fgm_b_gse_srvy_l2,
-                mms1_products.DIS.MMS1_FPI_FAST_L2_DIS_MOMS.mms1_dis_numberdensity_fast]
+    mms1 = spz.inventories.data_tree.cda.MMS.MMS1
+    ions = mms1.DIS.MMS1_FPI_FAST_L2_DIS_MOMS
+    products = [ions.mms1_dis_temppara_fast,
+                ions.mms1_dis_tempperp_fast,
+                mms1.FGM.MMS1_FGM_SRVY_L2.mms1_fgm_b_gse_srvy_l2,
+                ions.mms1_dis_numberdensity_fast]
 
     tpara, tperp, b, n = spz.get_data(products, start_time, stop_time)
 
@@ -92,16 +79,18 @@ def mirror_mode_threshold(start_time: float, stop_time: float) -> SpeasyVariable
     return mirror
 ```
 
-in this function we simply:
-- ask Speasy to download all raw products from CDAWeb for the time interval SciQLop will provide to the function
-- compute the mirror mode formula given above. Note this requires interpolating the temperature onto the magnetic field timestamps, which Speasy allows you to do easily
-- return the `mirror` variable
+It does three things:
 
-Then comes our virtual product definition already given above:
+1. It asks Speasy for the four products, over the time range SciQLop gives.
+2. It puts the magnetic field on the time steps of the temperature, then applies the formula.
+3. It returns the result, a `SpeasyVariable`.
+
+Now tell SciQLop about it:
 
 ```python
-mirror_mode_threshold_vp = create_virtual_product("mms_vprods/mms1/mirror", mirror_mode_threshold,
-                                                  VirtualProductType.Scalar, labels=["Mirror mode threshold"])
+mirror_mode_threshold_vp = create_virtual_product(
+    "mms_vprods/mms1/mirror", mirror_mode_threshold,
+    VirtualProductType.Scalar, labels=["Mirror mode threshold"])
 ```
 
 
@@ -113,9 +102,9 @@ From now on, SciQLop knows about our virtual product. It is registered in the pr
 - `labels=["Mirror mode threshold"]` : the legend SciQLop will show on the plot. A scalar needs one label, a vector three, a multi-component product one per component. A spectrogram takes none.
 
 
-The screenshot below shows, on the left in the product tree, the virtual product we have created. It has been drag-and-dropped in the second plot from the top in the current plot panel in the following screenshot.
+Your product is now in the Products tab. Here it is on the second plot, between the magnetic field and the density:
 
-![[vp_mirror_plot.png]]
+![[vp_mirror_plot.png|The virtual product in the Products tab, and plotted between the magnetic field and the ion density]]
 
 ## Let SciQLop fetch the inputs
 
@@ -138,8 +127,9 @@ def mirror_dep(start: float, stop: float,
     betaperp = tperp * n * 1e6 * cst.mu_0 * cst.e * 2 / (b["Bt"] * 1e-9) ** 2
     return betaperp * (tperp / tpara - 1)
 
-create_virtual_product("mms_vprods/mms1/mirror_dep", mirror_dep,
-                       VirtualProductType.Scalar, labels=["Mirror mode threshold"])
+create_virtual_product(
+    "mms_vprods/mms1/mirror_dep", mirror_dep,
+    VirtualProductType.Scalar, labels=["Mirror mode threshold"])
 ```
 
 A few details:

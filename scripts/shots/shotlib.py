@@ -23,6 +23,7 @@ OUT = Path(os.environ.get("SHOTS_OUT", "."))
 CONTENT = Path(__file__).resolve().parents[2] / "content"
 WINDOW_SIZE = (1470, 923)  # logical px; 2940x1846 at scale 2, the size of the Mac shots
 READABLE_SIZE = (1000, 640)  # for a page: shown in a 750 px column, the text of a wider window is unreadable
+GUIDE_SIZE = (1200, 780)  # several plots, still readable in the page
 ACCENT = QColor("#ff5a4e")
 
 

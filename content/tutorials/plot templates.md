@@ -2,22 +2,16 @@
 title: Plot templates
 ---
 
->[!info] Info to beginners:
->This tutorial concerns a more "advanced" usage of SciQLop. If you are a beginner with SciQLop, you should probably start looking at the [[Basic Plotting Workflow]] and how to create [[Catalogs]].
-# Why templates?
+You often look at the same products, in the same order, for another date. Don't rebuild the panel each time:
 
-The [[Basic Plotting Workflow]] allows you to easily plot data with SciQLop by drag-and-dropping products from the product tree onto a plot panel. Although this is already way simpler than in most existing tools, this way of creating plots will quickly become a limitation to your workflow.
+1. **Save it as a template**, and open it again in one click. No code.
+2. **Script it** with the [[Python API]], when you want full control.
 
-As you do your data exploration or analysis, you will very probably often want to *look at the same data products*, in the same order, with the same styles, colors, etc. Doing all that with your mouse, each time you re-open SciQLop, is needlessly long.
-
-SciQLop offers two complementary answers:
-
-1. **Panel templates** (since v0.12): save any panel as a named template and re-instantiate it in one click.
-2. **Scripting your routine plots** with the [[Python API]].
+If you have never made a panel, start with the [[Basic Plotting Workflow]].
 
 # Panel templates
 
-Once you have built a panel you like — by drag-and-drop, scripting, or both — save it as a template. With the mouse, right-click the panel and choose **Panel templates › Save as template…**. From Python:
+Build a panel you like, by hand or from a script. Then right-click it and choose **Panel templates › Save as template…**. From Python, with `p` your panel:
 
 ```python
 p.save_template("my_mms_overview")
@@ -33,19 +27,17 @@ The file format, and how templates relate to Speasy proxy share links, is descri
 
 # Scripting a routine plot
 
-To obtain the following screenshot
+This script makes the panel below: one day of MMS1, with the ion spectrum, density, velocity, magnetic field and temperatures.
 
-![[simple_mms_template.png]]
+![[simple_mms_template.png|Five plots of MMS1 data over one day: ion spectrum, density, velocity, magnetic field and the two temperatures]]
 
-simply write this in a Jupyter notebook embedded in SciQLop.
-
-First import all plotting routines offered by SciQLop:
+Open a notebook in SciQLop (**Tools › Open JupyterLab**) and import the plotting functions:
 
 ```python
 from SciQLop.user_api.plot import *
 ```
 
-then create a plot panel (this is the Python equivalent of the button on the top of the SciQLop window), set its time range, and use the returned plot panel handle (`p`) to make plots by calling the method `plot`:
+Create a panel, set its time range, then add one plot per product:
 
 ```python
 p = create_plot_panel()
@@ -58,22 +50,22 @@ p.plot("speasy//cda//MMS//MMS1//DIS//MMS1_FPI_FAST_L2_DIS_MOMS//mms1_dis_tempper
 ```
 
 >[!tip] Get the product path easily
-> Note the name of each product is a long string that is tedious to write... but you can get it by drag-and-dropping the product from the product tree to the notebook cell. Easy!
+> Don't type these long names. Drag the product from the Products tab into the notebook cell.
 
+The last plot, `p.plots[4]`, shows the perpendicular temperature. Draw the parallel one on top:
 
-Then grab the last plot (index `4` in the panel plots `p.plots` list) where the perpendicular temperature is represented, and plot the parallel temperature on top.
 ```python
 p.plots[4].plot("speasy//cda//MMS//MMS1//DIS//MMS1_FPI_FAST_L2_DIS_MOMS//mms1_dis_temppara_fast")
 ```
 
-Finally, set plots indexed 1 and 4 (density and temperatures) to have a log Y scale.
+Give the density and the temperatures a log scale:
 
 ```python
 p.plots[1].y_scale_type = ScaleType.Logarithmic
 p.plots[4].y_scale_type = ScaleType.Logarithmic
 ```
 
-And of course, you can now save the result as a template — best of both worlds:
+You can save this panel as a template too:
 
 ```python
 p.save_template("mms_moments_overview")

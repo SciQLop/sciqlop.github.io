@@ -62,8 +62,8 @@ Now drag **BGSM**, the field vector, from the same place. Where you drop it matt
 > [!watch]- Watch: where to drop a product
 > ![[drop-on-a-panel.svg|The middle of a plot adds the product to it. Its top or bottom edge opens a blue placeholder; drop there for a new plot above or below.]]
 
-You now have the picture at the top of this page: around 20:30 the field more than
-triples, from 4 to 14 nT, and stays strong for the rest of the day.
+You now have the picture at the top of this page: around 20:30 the field
+jumps from about 6 to 12 nT, and it stays strong for hours.
 
 # Move around
 
@@ -105,25 +105,22 @@ again to bring it back.
 
 ## Plot properties
 
-Sometimes we want to change the way the data is plotted. Click a plot or a curve, then open the **Properties** tab.
+Click a plot or a curve, then open the **Properties** tab.
 
 ![[properties1.png]]
 
-This will show a hierarchical tree of all SciQLop objects currently displayed, from plot panels down to curves. Each level in the hierarchy has its own properties. For instance above we have selected **Plot0**, the second plot of **Panel0**, which is visually represented by a dashed surrounding rectangle on the plot panel. At this level we can:
+The tree lists the panel, its plots, their axes and their curves. Select one, and its settings appear below. Here **Plot0**,
+the lower plot, is selected: a dashed frame marks it.
 
-- hide/show the legend
-- switch the crosshair read-out on or off
+- **A plot**: show or hide the legend, turn the crosshair on or off.
+- **An axis**: its label, log scale and range. **Auto scale** is on the vertical axis.
+- **A curve**, such as Bx: its colour and style.
 
-Each axis has its own entry. There you set the label, the log scale and the range. The **Auto scale** switch of the vertical axis lives there too.
-
-At the level of the components Bx, By, Bz you will be able to change curve colors and styles.
-
-
->[!tip] panel and plot numbering
+>[!tip] Panel and plot names
 >Panels and plots get their names in creation order, and a deleted one's number is not reused. So after a few deletions the names can skip numbers. The first panel is `Panel0`.
 
->[!tip] Deleting a panel / plot
->Deleting a plot or a curve from the currently displayed view is done by pressing the `Delete` key on the selected item in the **Properties** tree. Dragging a plot up or down in that tree reorders the panel.
+>[!tip] Delete a plot
+>Select a plot or a curve in the **Properties** tree and press **Delete**. To reorder the plots, drag them up or down in that tree.
 
 # Find any command
 

@@ -10,11 +10,12 @@ example.
 ## `create_virtual_product`
 
 ```python
-vp = create_virtual_product(path, callback, product_type, labels=None,
-                            debug=False, cachable=False,
-                            knobs_model=None, knobs_kwarg_name="knobs",
-                            display_name=None,
-                            colored=False, color_label="", color_gradient="jet")
+vp = create_virtual_product(
+    path, callback, product_type, labels=None,
+    debug=False, cachable=False,
+    knobs_model=None, knobs_kwarg_name="knobs",
+    display_name=None,
+    colored=False, color_label="", color_gradient="jet")
 ```
 
 | Parameter | Meaning |
@@ -53,8 +54,9 @@ def b_total(start: float, stop: float) -> SpeasyVariable | None:
         return None
     return b["Bt"]
 
-b_total_vp = create_virtual_product("my_products//mms1//b_total", b_total,
-                                    VirtualProductType.Scalar, labels=["|B|"], cachable=True)
+b_total_vp = create_virtual_product(
+    "my_products//mms1//b_total", b_total,
+    VirtualProductType.Scalar, labels=["|B|"], cachable=True)
 p.plot(b_total_vp)
 ```
 
@@ -166,8 +168,10 @@ def b_coloured(start, stop):
     b = spz.get_data("amda/imf", start, stop)              # ACE magnetic field, 3 components
     return Colored(b, color=np.linalg.norm(b.values, axis=1))
 
-create_virtual_product("my_products//b_coloured", b_coloured, VirtualProductType.Vector, labels=["X", "Y", "Z"],
-                       colored=True, color_label="|B| (nT)", color_gradient="viridis")
+create_virtual_product(
+    "my_products//b_coloured", b_coloured,
+    VirtualProductType.Vector, labels=["X", "Y", "Z"],
+    colored=True, color_label="|B| (nT)", color_gradient="viridis")
 ```
 
 In a `%%vp` cell, the annotation is enough: `-> Colored[Vector["X", "Y", "Z"]]`. It works for every type but

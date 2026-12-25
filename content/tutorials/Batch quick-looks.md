@@ -1,8 +1,6 @@
 ---
 title: Batch quick-looks
 ---
-# Quick-look plots from the command line
-
 You have a panel you like. Now you want the same panel for every day of a month, as PNG files.
 Batch mode does that. You write a short Python script, and SciQLop runs it with no window:
 
@@ -53,14 +51,15 @@ Save this as `quicklook.py`:
 import sys
 from SciQLop.user_api.plot import create_plot_panel
 
-FGM = "speasy//cda//MMS//MMS1//FGM//MMS1_FGM_SRVY_L2//mms1_fgm_b_gse_srvy_l2"
-DENSITY = "speasy//cda//MMS//MMS1//DIS//MMS1_FPI_FAST_L2_DIS_MOMS//mms1_dis_numberdensity_fast"
+IONS = "speasy//cda//MMS//MMS1//DIS//MMS1_FPI_FAST_L2_DIS_MOMS"
+VELOCITY = f"{IONS}//mms1_dis_bulkv_gse_fast"
+DENSITY = f"{IONS}//mms1_dis_numberdensity_fast"
 
 day = sys.argv[1]
 
 panel = create_plot_panel()
 panel.time_range = (f"{day}T00:00", f"{day}T23:59:59")
-panel.plot(FGM)
+panel.plot(VELOCITY)
 panel.plot(DENSITY)
 panel.settle(timeout=300)
 panel.save(f"mms1_{day}.png", width=1200, height=700)
@@ -74,7 +73,7 @@ uvx sciqlop --batch quicklook.py 2015-10-16
 
 You get `mms1_2015-10-16.png` in the folder you ran the command from:
 
-![[mms1_2015-10-16.png]]
+![[mms1_2015-10-16.png|Ion velocity on top, ion density below, over one day of MMS1]]
 
 Three things happen in that script:
 
@@ -95,22 +94,23 @@ See [[Python API#Product paths|Product paths]].
 # Many days in one run
 
 Starting SciQLop takes a few seconds. So make one run produce many images: build the panel once, then
-move it in time.
+move it in time. Save this as `quicklooks.py`:
 
 ```python
 import sys
 from datetime import datetime, timedelta
 from SciQLop.user_api.plot import create_plot_panel
 
-FGM = "speasy//cda//MMS//MMS1//FGM//MMS1_FGM_SRVY_L2//mms1_fgm_b_gse_srvy_l2"
-DENSITY = "speasy//cda//MMS//MMS1//DIS//MMS1_FPI_FAST_L2_DIS_MOMS//mms1_dis_numberdensity_fast"
+IONS = "speasy//cda//MMS//MMS1//DIS//MMS1_FPI_FAST_L2_DIS_MOMS"
+VELOCITY = f"{IONS}//mms1_dis_bulkv_gse_fast"
+DENSITY = f"{IONS}//mms1_dis_numberdensity_fast"
 
 first_day = datetime.fromisoformat(sys.argv[1])
 n_days = int(sys.argv[2])
 
 panel = create_plot_panel()
 panel.time_range = (first_day, first_day + timedelta(days=1))
-panel.plot(FGM)
+panel.plot(VELOCITY)
 panel.plot(DENSITY)
 
 for i in range(n_days):

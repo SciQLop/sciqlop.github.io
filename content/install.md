@@ -2,9 +2,8 @@
 title: Install and update
 description: Download SciQLop for Windows, macOS or Linux, keep it up to date, and set it up behind a proxy.
 ---
-SciQLop comes with everything it needs, its own Python included.
-
-The links are on the [download cards](/#download-sciqlop) of the home page.
+**[Get the download for your computer](/#download-sciqlop)**, then follow the steps below. SciQLop comes with everything it
+needs, its own Python included.
 
 ## Windows
 
@@ -32,7 +31,7 @@ chmod +x SciQLop-*.AppImage
 
 Where FUSE is not available, in a container for example, add `--appimage-extract-and-run`.
 
-## With pip or uv
+## With uv
 
 SciQLop is also [on PyPI](https://pypi.org/project/SciQLop/), for Python 3.13 and 3.14. With
 [uv](https://docs.astral.sh/uv/), one command downloads and starts it:

@@ -75,18 +75,18 @@ not placed by hand.
 
 <div class="theme-grid">
 
-![[10-theme-light.png]]
+![[10-theme-light.png|The same panel under the light theme]]
 
-![[10-theme-dark.png]]
+![[10-theme-dark.png|The same panel under the dark theme]]
 
-![[10-theme-neutral.png]]
+![[10-theme-neutral.png|The same panel under the neutral theme]]
 
-![[10-theme-space.png]]
+![[10-theme-space.png|The same panel under the space theme]]
 
 </div>
 
-The same panel under the light, dark, neutral and space themes, four of the eight that
-come with SciQLop. Pick yours in **Settings › Appearance**; it changes right away.
+The same panel under four of the eight themes that come with SciQLop: light and dark on the first row, neutral and
+space on the second. Pick yours in **Settings › Appearance**; it changes right away.
 
 ![[sciqlop_theme.png|The whole SciQLop window under one of the themes]]
 
@@ -107,7 +107,7 @@ Coach marks walk new users through their first plot, over real content.
 
 ![[14-products-smart-search.png]]
 
-The search box of the Products tab narrows the tree of tens of thousands of products as you type, with hit counts and
+The search box of the Products tab narrows the tree as you type, with hit counts and
 data coverage per node.
 
 ![[13-empty-panel-search-overlay.png]]

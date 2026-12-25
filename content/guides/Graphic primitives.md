@@ -3,8 +3,6 @@ title: Graphic primitives
 aliases:
   - tutorials/Graphic-primitives
 ---
-# Annotating plots with graphic primitives
-
 A figure for a paper or a talk usually needs a few marks on top of the data: a line at the event, a label, an
 arrow pointing at the feature you discuss. `SciQLop.user_api.plot` exports static primitives for that: `Text`,
 `CurvedLine` (with `LineTermination` arrow heads), `VerticalLine`, `HorizontalLine`, `StraightLine`,
@@ -83,8 +81,8 @@ Colours are a name like `"red"`, `#RRGGBB`, `#AARRGGBB` (transparency first), or
 colour SciQLop can't read raises `ValueError`. Without a colour, lines, text and ellipses take the plot's text colour,
 legible on light and dark themes.
 
-`StraightLine(plot, x1, y1, x2, y2)` draws an infinite line, but only a horizontal or a vertical one. Give it
-two points with the same `x` for a vertical line, or the same `y` for a horizontal one.
+`StraightLine(plot, x1, y1, x2, y2)` draws a line across the whole plot, vertical or horizontal. For a vertical one, give two
+points with the same `x`. For a horizontal one, give two with the same `y`. It can't draw a slanted line.
 
 # Shaded bands
 

@@ -4,7 +4,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from shotlib import main_window, pump, run_blocks, save_panel, settle, tutorial_code  # noqa: E402
+from shotlib import GUIDE_SIZE, main_window, pump, run_blocks, save_panel, settle, tutorial_code  # noqa: E402
 
 from SciQLop.user_api import TimeRange  # noqa: E402
 from SciQLop.user_api.plot import create_plot_panel  # noqa: E402
@@ -38,7 +38,7 @@ def example(page: str, picture: str, count: int = 1) -> list[str]:
     return tutorial_code(page, KEEP_MESSAGE, before=picture)[-count:]
 
 
-main_window()
+main_window(size=GUIDE_SIZE)
 ns = run_blocks(example("Python API", "api_first_panel", 2), {})  # imports cheat sheet, a first panel
 shot(ns, "api_first_panel")
 for page, name, count in EXAMPLES:

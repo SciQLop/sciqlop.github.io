@@ -1,6 +1,6 @@
 """planetary_scene.png: the first example of the Planetary scenes guide (content/guides/).
 
-Staged after the page's own code: a wide window, a thicker orbit, and no legend, which covers the orbit
+Staged after the page's own code: a wide window, a light theme, a thicker orbit, and no legend, which covers the orbit
 (reported 2026-12-25)."""
 import os
 import sys
@@ -10,8 +10,7 @@ from shotlib import main_window, pump, run_blocks, save_panel, settle, tutorial_
 
 from SciQLop.user_api.plot._graphs import to_plottable  # noqa: E402
 
-mw = main_window()
-mw.resize(1470, 620)
+main_window(theme="light", size=(1200, 520))  # the orbit goes from dark blue to dark red
 ns = run_blocks(tutorial_code("Planetary scenes"), {})
 settle(ns["panel"], timeout=120)
 scene_plot = ns["scene"].projection._get_impl_or_raise()

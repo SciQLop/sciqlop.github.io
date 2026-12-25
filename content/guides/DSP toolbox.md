@@ -4,7 +4,7 @@ description: Filter, resample, compute spectrograms and remove backgrounds from 
 aliases:
   - tutorials/DSP-toolbox
 ---
->[!info] Info to beginners:
+>[!info] Before you start
 >This guide builds on the [[virtual products]] tutorial. Read that one first if you have never written a virtual product.
 
 DSP stands for *digital signal processing*. The DSP toolbox is a set of Python functions that clean or transform a time
@@ -52,9 +52,10 @@ Two details matter here:
 - the returned variable keeps the four columns of the input (Bx, By, Bz, |B|), so we register it as a `MultiComponent` product with four labels.
 
 ```python
-b_gsm_lowpass_vp = create_virtual_product("dsp_examples/mms1_b_gsm_lowpass", b_gsm_lowpass,
-                                          VirtualProductType.MultiComponent,
-                                          labels=["Bx", "By", "Bz", "|B|"])
+b_gsm_lowpass_vp = create_virtual_product(
+    "dsp_examples/mms1_b_gsm_lowpass", b_gsm_lowpass,
+    VirtualProductType.MultiComponent,
+    labels=["Bx", "By", "Bz", "|B|"])
 ```
 
 Now plot the raw product and the filtered one in the same panel, on a burst interval:
@@ -65,6 +66,8 @@ p.time_range = TimeRange(datetime(2015, 10, 16, 13, 5, 25), datetime(2015, 10, 1
 p.plot("speasy//cda//MMS//MMS1//FGM//MMS1_FGM_BRST_L2//mms1_fgm_b_gsm_brst_l2")
 p.plot(b_gsm_lowpass_vp)
 ```
+
+Here are twenty seconds of it. The raw field is on top, the filtered one below:
 
 ![[dsp_lowpass.png|The raw magnetic field on top, the low-passed one below: the slow variations stay, the waves are gone]]
 
@@ -105,8 +108,9 @@ def bx_spectrogram(start: float, stop: float):
             segs[0].axes[1].values,
             np.concatenate([s.values for s in segs]))
 
-bx_spectrogram_vp = create_virtual_product("dsp_examples/mms1_bx_spectrogram", bx_spectrogram,
-                                           VirtualProductType.Spectrogram)
+bx_spectrogram_vp = create_virtual_product(
+    "dsp_examples/mms1_bx_spectrogram", bx_spectrogram,
+    VirtualProductType.Spectrogram)
 p.plot(bx_spectrogram_vp)
 ```
 

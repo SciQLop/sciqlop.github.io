@@ -3,7 +3,7 @@ title: Annotation layers
 aliases:
   - tutorials/Annotation-layers
 ---
->[!info] Info to beginners:
+>[!info] Before you start
 >This guide builds on the [[Python API]] and [[virtual products]]. Layers are an experimental API: signatures may still move.
 
 A plot shows data. Very often what you actually want to see is *your reading* of that data: where the spacecraft was in the magnetosheath, where the density crossed a threshold, what threshold you used. An **annotation layer** is a Python function that returns those readings as `Marker`, `Span` or `HLine` objects, and SciQLop draws them on top of an existing plot. The function is re-run whenever its input changes, so the overlay follows you as you pan and zoom.
@@ -68,7 +68,7 @@ def magnetosheath(
     inside = (n > threshold).astype(np.int8)
     crossings = np.flatnonzero(np.diff(inside)) + 1
     edges = np.flatnonzero(np.diff(np.concatenate([[0], inside, [0]])))
-    spans = [Span(start=float(t[a]), stop=float(t[b - 1]), label="magnetosheath", color="#e67e22")
+    spans = [Span(start=float(t[a]), stop=float(t[b - 1]), label="magnetosheath", color="#30e67e22")
              for a, b in zip(edges[::2], edges[1::2])]
     markers = [Marker(time=float(t[i]), value=float(n[i])) for i in crossings]
     return spans + markers + [HLine(value=threshold, color="#e74c3c")]
@@ -125,6 +125,6 @@ magnetosheath(Scalar(seconds, v.values), threshold=5.0)
 You should get a short list of `Span`, `Marker` and one `HLine`. If it raises, fix it here, not on the plot.
 
 >[!tip] Good to know
->- Colours can be a Qt name (`"orange"`), `#RRGGBB`, Qt's `#AARRGGBB`, or CSS `rgb(...)` / `rgba(...)`. An unknown colour falls back to the default and logs a warning. Spans are drawn semi-transparent unless your colour carries its own alpha.
+>- Colours can be a Qt name (`"orange"`), `#RRGGBB`, Qt's `#AARRGGBB`, or CSS `rgb(...)` / `rgba(...)`. An unknown colour falls back to the default and logs a warning (graphic primitives raise an error instead). With `#AARRGGBB`, the first two digits set the opacity: the example uses `30`, light enough to see the curves. Spans are drawn semi-transparent unless your colour carries its own alpha.
 >- `Marker.color`, `Marker.label` and `HLine.label` are accepted but not drawn yet; a `Span.label` shows as a tooltip.
 >- `Knob(widget="hline")` on a float knob also draws it as a draggable horizontal line on the plot. Try it on `threshold`: dragging the line retunes the detector, and the `HLine` in the return value becomes redundant.

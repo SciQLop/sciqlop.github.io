@@ -3,11 +3,11 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from shotlib import grab, main_window, settle  # noqa: E402
+from shotlib import GUIDE_SIZE, grab, main_window, settle  # noqa: E402
 
 from SciQLop.user_api.plot import *  # noqa: E402,F403  as in the tutorial
 
-main_window()
+main_window(size=GUIDE_SIZE)
 p = create_plot_panel()  # noqa: F405
 p.time_range = TimeRange("2020-12-19", "2020-12-20")  # noqa: F405
 p.plot("speasy//cda//MMS//MMS1//DIS//MMS1_FPI_FAST_L2_DIS_MOMS//mms1_dis_energyspectr_omni_fast")

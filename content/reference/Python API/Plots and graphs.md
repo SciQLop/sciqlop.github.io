@@ -60,8 +60,9 @@ A plot has a single colour scale. Adding a second colormap, histogram or waterfa
 The X axis is time and it is shared with the whole panel.
 
 ```python
-graph = ts_plot.plot(*args, labels=None, name=None, colors=None, graph_type=None,
-                     y_log_scale=False, z_log_scale=False, line_style=None, y_axis="y", **kwargs)
+graph = ts_plot.plot(
+    *args, labels=None, name=None, colors=None, graph_type=None,
+    y_log_scale=False, z_log_scale=False, line_style=None, y_axis="y", **kwargs)
 ```
 
 It accepts a product path, a function `f(start, stop)`, `(x, y)` or `(x, y, z)`. It returns the graph only, not a
@@ -120,8 +121,9 @@ Every time-series and XY plot has an `overlay` for in-canvas messages.
 ```python
 from SciQLop.user_api.plot import OverlayLevel, OverlayPosition, OverlaySizeMode
 
-b_plot.overlay.show("Burst data only after 13:00", level=OverlayLevel.Warning,
-                    size_mode=OverlaySizeMode.FitContent, position=OverlayPosition.Top)
+b_plot.overlay.show(
+    "Burst data only after 13:00", level=OverlayLevel.Warning,
+    size_mode=OverlaySizeMode.FitContent, position=OverlayPosition.Top)
 b_plot.overlay.collapsible = True
 b_plot.overlay.clear()
 ```

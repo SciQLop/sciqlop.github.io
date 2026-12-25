@@ -5,7 +5,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from mms import DIS_FAST, FGM_SRVY_GSM, SHEATH_TO_MSPHERE  # noqa: E402
-from shotlib import Arrow, grab, main_window, product_row, rect_in_window, set_labels, settle  # noqa: E402
+from shotlib import GUIDE_SIZE, Arrow, grab, main_window, product_row, rect_in_window, set_labels, settle  # noqa: E402
 
 from SciQLop.user_api.plot import create_plot_panel  # noqa: E402
 from SciQLop.user_api.virtual_products import create_virtual_product, VirtualProductType  # noqa: E402
@@ -35,7 +35,7 @@ def mirror_mode_threshold(start_time: float, stop_time: float) -> SpeasyVariable
 mirror_mode_threshold_vp = create_virtual_product("mms_vprods/mms1/mirror", mirror_mode_threshold,
                                                   VirtualProductType.Scalar, labels=["Mirror mode threshold"])
 
-main_window()
+main_window(size=GUIDE_SIZE)
 panel = create_plot_panel()
 panel.time_range = SHEATH_TO_MSPHERE
 panel.plot(FGM_SRVY_GSM)

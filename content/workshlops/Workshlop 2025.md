@@ -2,8 +2,7 @@
 title: Workshlop 2025
 ---
 
-The **SciQLop workshop**  took place on **May 16th 2025 9:00 AM**. It was an **in-person only** event.
+The **SciQLop Workshlop** took place on **16 May 2025**, in person, at the Jussieu campus in Paris, room 207.
 
-
-  ![[workshlop_room207.png]]
+![[workshlop_room207.png|Map of the Jussieu campus with the way to room 207, between towers 23 and 33]]
 

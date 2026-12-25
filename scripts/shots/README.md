@@ -26,6 +26,8 @@ The page column is about 715 px wide, so a full-size window becomes unreadable t
 - One or two marks per picture. If it needs numbers and a legend, crop it or make several pictures.
 - Open a tutorial with a picture of the result.
 - Don't put an animation next to a screenshot of the same step. Fold it: `> [!watch]- Watch: ...`.
+- Lines coloured by time go from dark blue to dark red: shoot them with `main_window(theme="light")`.
+- Check that the picture shows what the text says: times, values, names, and that no plot is a flat line.
 
 A shot that fails or looks wrong is a SciQLop bug until shown otherwise: report it with the script as the
 reproducer. Workarounds in the scripts are marked "reported 2026-10-11"; drop them once SciQLop is fixed.

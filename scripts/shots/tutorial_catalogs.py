@@ -23,7 +23,7 @@ LABELS = [("y2", "Ion energy [eV]"), ("y", "B GSM [nT]"), ("y", "Ni [cm⁻³]"),
 SUB = "catalogs/"
 
 SIZE = (1400, 800)  # the event table beside a panel, whose time bar needs 790 px
-WIDE = (1800, 1000)  # in Edit mode, the time bar needs the width
+WIDE = (2000, 1000)  # in Edit mode, the time bar needs the width
 
 mw = main_window(size=SIZE)
 panel = create_plot_panel()

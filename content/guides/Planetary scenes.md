@@ -13,11 +13,13 @@ shock, seen from three sides, and you add the orbits you want.
 
 1. In the **Products** tab, open **Scenes** and drag **Earth environment** onto a panel. **Mars environment** and
    **Mercury environment** are there too.
-2. Drag a spacecraft position onto the scene, for example one from the `cdpp3dview` folder.
+2. Drag a spacecraft position onto the scene, for example one from the `speasy › cdpp3dview`
+   folder, the orbits of the CDPP's 3DView service.
 3. Move in time as usual. The orbit follows the panel's time range.
 
 To try another model of a boundary, open **Models** in the Products tab and drag one onto the scene. To change the
-coordinate frame, select the scene and pick it in the **Properties** tab.
+coordinate frame, select the scene and pick it in the **Properties** tab: GSM follows the Earth's magnetic axis, GSE the
+plane of the Earth's orbit.
 
 # From Python
 
