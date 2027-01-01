@@ -142,7 +142,7 @@ Released 2026-09-14.
 
 ## v0.11 — April 2026: the platform release
 
-- **Catalog system rewrite** — local, collaborative ([cocat](https://github.com/SciQLop/cocat), real-time CRDT
+- **Catalog system rewrite** — local, collaborative ([cocat](https://cocat-rs.readthedocs.io), real-time CRDT
   co-editing) and read-only Speasy catalogs in one unified browser, with color-coded overlays and jump-to-event.
 - **Command palette** (Ctrl+K) — fuzzy-search every action, with multi-step argument chains.
 - **Workspaces** — isolated per-project Python environments managed by uv, all from the welcome page.
